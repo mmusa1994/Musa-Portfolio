@@ -1,0 +1,400 @@
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Icon } from "@iconify/react";
+
+const Navbar = ({ data }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("hero");
+
+  // Use data from props or fallback to default
+  const navItems = data?.links?.map((link) => ({
+    id: link.href.replace("#", ""),
+    label: link.name,
+    icon: getIconForSection(link.name),
+  })) || [
+    { id: "hero", label: "Home", icon: "mdi:home" },
+    { id: "services", label: "Services", icon: "mdi:lightning-bolt" },
+    { id: "projects", label: "Projects", icon: "mdi:rocket-launch" },
+    { id: "about", label: "About", icon: "mdi:laptop" },
+    { id: "contact", label: "Contact", icon: "mdi:email" },
+  ];
+
+  const logo = data?.logo || "&lt;Musa/&gt;";
+
+  // Helper function to get appropriate icon for each section
+  function getIconForSection(sectionName) {
+    const iconMap = {
+      Home: "mdi:home",
+      Services: "mdi:lightning-bolt",
+      Projects: "mdi:rocket-launch",
+      About: "mdi:laptop",
+      Contact: "mdi:email",
+    };
+    return iconMap[sectionName] || "mdi:circle";
+  }
+
+  // Helper function to get section descriptions
+  function getSectionDescription(sectionId) {
+    const descriptions = {
+      hero: "Welcome home",
+      services: "What I offer",
+      projects: "My work",
+      about: "Know me better",
+      contact: "Let's connect",
+    };
+    return descriptions[sectionId] || "";
+  }
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleNavClick = (sectionId) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+    setActiveSection(sectionId);
+    setIsOpen(false);
+  };
+
+  const hamburgerVariants = {
+    closed: {
+      rotate: 0,
+      scale: 1,
+    },
+    open: {
+      rotate: 180,
+      scale: 1.1,
+    },
+  };
+
+  const lineVariants = {
+    closed: {
+      rotate: 0,
+      y: 0,
+      opacity: 1,
+    },
+    open: {
+      rotate: 45,
+      y: 0,
+      opacity: 1,
+    },
+    openMiddle: {
+      opacity: 0,
+      x: 20,
+    },
+    openBottom: {
+      rotate: -45,
+      y: -8,
+    },
+  };
+
+  const sidebarVariants = {
+    closed: {
+      x: "100%",
+      opacity: 0,
+      transition: {
+        type: "spring",
+        stiffness: 300,
+        damping: 40,
+      },
+    },
+    open: {
+      x: 0,
+      opacity: 1,
+      transition: {
+        type: "spring",
+        stiffness: 300,
+        damping: 40,
+        staggerChildren: 0.1,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    closed: {
+      x: 50,
+      opacity: 0,
+    },
+    open: {
+      x: 0,
+      opacity: 1,
+    },
+  };
+
+  const desktopItemVariants = {
+    rest: {
+      scale: 1,
+      y: 0,
+    },
+    hover: {
+      scale: 1.05,
+      y: -2,
+      transition: {
+        duration: 0.2,
+        ease: "easeOut",
+      },
+    },
+  };
+
+  return (
+    <>
+      {/* Desktop Navbar */}
+      <motion.nav
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          scrolled
+            ? "bg-black/80 backdrop-blur-md border-b border-purple-500/20 shadow-lg shadow-purple-500/10"
+            : "bg-transparent"
+        }`}
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.6, ease: "easeOut" }}
+      >
+        <div className="container mx-auto px-6 py-4">
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center justify-between">
+            {/* Logo */}
+            <motion.div
+              className="font-mono text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              {logo}
+            </motion.div>
+
+            {/* Desktop Menu */}
+            <div className="flex items-center space-x-8">
+              {navItems.map((item, index) => (
+                <motion.button
+                  key={item.id}
+                  className={`relative font-mono text-sm transition-colors duration-300 ${
+                    activeSection === item.id
+                      ? "text-cyan-400"
+                      : "text-gray-300 hover:text-white"
+                  }`}
+                  variants={desktopItemVariants}
+                  initial="rest"
+                  whileHover="hover"
+                  onClick={() => handleNavClick(item.id)}
+                >
+                  <span className="flex items-center gap-2">
+                    <Icon icon={item.icon} className="text-lg" />
+                    {item.label}
+                  </span>
+
+                  {/* Active indicator */}
+                  {activeSection === item.id && (
+                    <motion.div
+                      className="absolute -bottom-2 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-400 to-purple-500"
+                      layoutId="activeIndicator"
+                      initial={{ scaleX: 0 }}
+                      animate={{ scaleX: 1 }}
+                      transition={{ duration: 0.3 }}
+                    />
+                  )}
+
+                  {/* Hover glow */}
+                  <motion.div
+                    className="absolute inset-0 bg-gradient-to-r from-cyan-400/10 to-purple-500/10 rounded-lg -z-10"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileHover={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.2 }}
+                  />
+                </motion.button>
+              ))}
+            </div>
+          </div>
+
+          {/* Mobile Navigation */}
+          <div className="lg:hidden flex items-center justify-between">
+            {/* Mobile Logo */}
+            <motion.div
+              className="font-mono text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent"
+              whileHover={{ scale: 1.05 }}
+            >
+              {logo}
+            </motion.div>
+
+            {/* Hamburger Menu */}
+            <motion.button
+              className="relative p-2 z-50"
+              onClick={() => setIsOpen(!isOpen)}
+              variants={hamburgerVariants}
+              animate={isOpen ? "open" : "closed"}
+            >
+              <div className="w-6 h-6 relative">
+                {/* Hamburger Lines with Advanced Animation */}
+                <motion.span
+                  className="absolute block w-6 h-0.5 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full shadow-lg shadow-purple-500/50"
+                  style={{ top: "6px" }}
+                  variants={lineVariants}
+                  animate={isOpen ? "open" : "closed"}
+                />
+                <motion.span
+                  className="absolute block w-6 h-0.5 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full shadow-lg shadow-purple-500/50"
+                  style={{ top: "12px" }}
+                  variants={lineVariants}
+                  animate={isOpen ? "openMiddle" : "closed"}
+                />
+                <motion.span
+                  className="absolute block w-6 h-0.5 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full shadow-lg shadow-purple-500/50"
+                  style={{ top: "18px" }}
+                  variants={lineVariants}
+                  animate={isOpen ? "openBottom" : "closed"}
+                />
+              </div>
+
+              {/* Rotating backdrop */}
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-r from-purple-500/20 to-cyan-500/20 rounded-full blur-sm"
+                animate={{
+                  rotate: isOpen ? 360 : 0,
+                  scale: isOpen ? 1.5 : 1,
+                }}
+                transition={{ duration: 0.3 }}
+              />
+            </motion.button>
+          </div>
+        </div>
+      </motion.nav>
+
+      {/* Mobile Sidebar */}
+      <AnimatePresence>
+        {isOpen && (
+          <>
+            {/* Backdrop */}
+            <motion.div
+              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsOpen(false)}
+            />
+
+            {/* Sidebar */}
+            <motion.div
+              className="fixed top-0 right-0 h-full w-80 bg-gradient-to-br from-black/90 via-purple-900/50 to-black/90 backdrop-blur-xl border-l border-purple-500/30 z-40 lg:hidden"
+              variants={sidebarVariants}
+              initial="closed"
+              animate="open"
+              exit="closed"
+            >
+              {/* Sidebar Content */}
+              <div className="pt-20 px-6">
+                {/* Profile Section */}
+                <motion.div
+                  className="text-center mb-8 pb-6 border-b border-purple-500/20"
+                  variants={itemVariants}
+                >
+                  <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full flex items-center justify-center text-2xl">
+                    <Icon icon="mdi:laptop" className="text-2xl text-white" />
+                  </div>
+                  <h3 className="font-mono text-white text-lg">Muhamed Musa</h3>
+                  <p className="font-mono text-gray-400 text-sm">
+                    Full-Stack Developer
+                  </p>
+                </motion.div>
+
+                {/* Navigation Items */}
+                <div className="space-y-4">
+                  {navItems.map((item, index) => (
+                    <motion.button
+                      key={item.id}
+                      className={`w-full p-4 rounded-xl font-mono text-left transition-all duration-300 ${
+                        activeSection === item.id
+                          ? "bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-500/30 text-cyan-400"
+                          : "text-gray-300 hover:bg-purple-500/10 hover:text-white"
+                      }`}
+                      variants={itemVariants}
+                      onClick={() => handleNavClick(item.id)}
+                      whileHover={{ x: 10 }}
+                      whileTap={{ scale: 0.95 }}
+                    >
+                      <div className="flex items-center gap-4">
+                        <Icon icon={item.icon} className="text-2xl" />
+                        <div>
+                          <div className="font-semibold">{item.label}</div>
+                          <div className="text-xs opacity-60">
+                            {getSectionDescription(item.id)}
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Active indicator */}
+                      {activeSection === item.id && (
+                        <motion.div
+                          className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-cyan-400 to-purple-500"
+                          layoutId="mobileActiveIndicator"
+                        />
+                      )}
+                    </motion.button>
+                  ))}
+                </div>
+
+                {/* Social Links */}
+                <motion.div
+                  className="mt-8 pt-6 border-t border-purple-500/20"
+                  variants={itemVariants}
+                >
+                  <div className="flex justify-center space-x-4">
+                    {[
+                      { icon: "mdi:briefcase", href: "#" },
+                      { icon: "mdi:github", href: "#" },
+                      { icon: "mdi:chat", href: "#" },
+                      { icon: "mdi:email", href: "#" },
+                    ].map((social, index) => (
+                      <motion.button
+                        key={index}
+                        className="w-12 h-12 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-500/30 rounded-xl flex items-center justify-center text-xl hover:scale-110 transition-transform"
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.9 }}
+                      >
+                        <Icon icon={social.icon} className="text-xl" />
+                      </motion.button>
+                    ))}
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* Decorative elements */}
+              <div className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
+                {[...Array(5)].map((_, i) => (
+                  <motion.div
+                    key={i}
+                    className="absolute w-1 h-1 bg-purple-400 rounded-full opacity-60"
+                    style={{
+                      left: `${20 + i * 15}%`,
+                      top: `${30 + i * 15}%`,
+                    }}
+                    animate={{
+                      y: [-10, 10, -10],
+                      opacity: [0.3, 0.8, 0.3],
+                    }}
+                    transition={{
+                      duration: 3 + i * 0.5,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                      delay: i * 0.2,
+                    }}
+                  />
+                ))}
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
+
+export default Navbar;

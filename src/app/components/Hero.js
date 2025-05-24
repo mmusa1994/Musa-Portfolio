@@ -2,23 +2,11 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const Hero = ({ data }) => {
-  const codeLines = [
-    { text: "basicInfo(muhamed_musa)", delay: 0.5 },
-    { text: "// Full-Stack Development Expertise", delay: 3.5 },
-    {
-      text: "// Shopify platform expert",
-      delay: 4.5,
-    },
-    { text: "// Performance Optimization Skills", delay: 5.5 },
-    { text: "// Innovative Problem-Solving", delay: 6.5 },
-    {
-      text: "// Strong Understanding of Software Engineering Principles",
-      delay: 7,
-    },
-    { text: "// Effective Communication and Collaboration", delay: 8 },
-    { text: "// Adaptability to Emerging Technologies", delay: 9 },
-    { text: "// Commitment to Continuous Learning", delay: 10 },
-  ];
+  // Use data from props or fallback to default
+  const codeLines = data?.codeLines;
+
+  const terminalTitle = data?.terminalTitle || "basic-info.js";
+  const ctaButton = data?.ctaButton || { text: "Learn More", action: "#about" };
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -81,7 +69,7 @@ const Hero = ({ data }) => {
                 <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
                 <div className="w-3 h-3 rounded-full bg-green-500"></div>
                 <span className="ml-4 text-gray-400 text-sm font-mono">
-                  basic-info.js
+                  {terminalTitle}
                 </span>
               </div>
 
@@ -202,6 +190,48 @@ const Hero = ({ data }) => {
                   transition={{ delay: 7, duration: 2 }}
                 >
                   <div className="absolute inset-0 bg-gradient-to-t from-purple-500/20 via-transparent to-transparent blur-xl"></div>
+                </motion.div>
+
+                {/* Learn More Button */}
+                <motion.div
+                  className="absolute bottom-4 right-4"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 11, duration: 0.5 }}
+                >
+                  <motion.button
+                    className="bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white px-4 py-2 rounded-lg font-mono text-xs border border-cyan-400/30 shadow-lg hover:shadow-cyan-400/20 transition-all duration-300 backdrop-blur-sm"
+                    whileHover={{
+                      scale: 1.05,
+                      boxShadow: "0 0 20px rgba(6, 182, 212, 0.4)",
+                    }}
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => {
+                      if (ctaButton.action.startsWith("#")) {
+                        document
+                          .querySelector(ctaButton.action)
+                          ?.scrollIntoView({ behavior: "smooth" });
+                      } else {
+                        window.open(ctaButton.action, "_blank");
+                      }
+                    }}
+                  >
+                    <span className="flex items-center gap-2">
+                      <span className="text-cyan-300">$</span>
+                      {ctaButton.text}
+                      <motion.span
+                        animate={{ x: [0, 3, 0] }}
+                        transition={{
+                          duration: 2,
+                          repeat: Infinity,
+                          ease: "easeInOut",
+                        }}
+                        className="text-cyan-300"
+                      >
+                        →
+                      </motion.span>
+                    </span>
+                  </motion.button>
                 </motion.div>
               </div>
             </div>

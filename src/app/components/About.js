@@ -1,0 +1,702 @@
+import React, { useRef, useState } from "react";
+import {
+  motion,
+  useInView,
+  useMotionValue,
+  useTransform,
+  AnimatePresence,
+} from "framer-motion";
+import { Icon } from "@iconify/react";
+import Image from "next/image";
+
+const About = ({ data }) => {
+  const sectionRef = useRef(null);
+  const [activeSkill, setActiveSkill] = useState(null);
+  const [expandedExperiences, setExpandedExperiences] = useState(new Set([0])); // Only first (most recent) expanded
+  const isInView = useInView(sectionRef, { threshold: 0.1 });
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  // Use data from props or fallback to default
+  const skills = data?.skills || [];
+  const experiences = data?.experience || [];
+  const personalInfo = data?.personalInfo || {};
+  const title = data?.title || "About Me";
+
+  const toggleExperience = (index) => {
+    const newExpanded = new Set(expandedExperiences);
+    if (newExpanded.has(index)) {
+      newExpanded.delete(index);
+    } else {
+      newExpanded.add(index);
+    }
+    setExpandedExperiences(newExpanded);
+  };
+
+  const handleMouseMove = (event) => {
+    const rect = sectionRef.current?.getBoundingClientRect();
+    if (rect) {
+      mouseX.set(event.clientX - rect.left);
+      mouseY.set(event.clientY - rect.top);
+    }
+  };
+
+  const rotateX = useTransform(mouseY, [0, 800], [5, -5]);
+  const rotateY = useTransform(mouseX, [0, 1200], [-5, 5]);
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 50 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.8, ease: "easeOut" },
+    },
+  };
+
+  return (
+    <section
+      id="about"
+      ref={sectionRef}
+      className="min-h-screen py-20 px-4 relative overflow-hidden"
+      onMouseMove={handleMouseMove}
+    >
+      {/* 3D Background Elements */}
+      <div className="absolute inset-0 pointer-events-none">
+        {/* Floating Geometric Shapes */}
+        {[...Array(6)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute opacity-10"
+            style={{
+              left: `${20 + i * 15}%`,
+              top: `${15 + i * 12}%`,
+            }}
+            animate={{
+              rotate: [0, 360],
+              scale: [1, 1.2, 1],
+              opacity: [0.05, 0.15, 0.05],
+            }}
+            transition={{
+              duration: 8 + i * 2,
+              repeat: Infinity,
+              ease: "linear",
+              delay: i * 0.5,
+            }}
+          >
+            <div
+              className="w-16 h-16 border-2 border-cyan-400"
+              style={{
+                clipPath:
+                  i % 3 === 0
+                    ? "polygon(50% 0%, 0% 100%, 100% 100%)"
+                    : i % 3 === 1
+                    ? "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)"
+                    : "polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%)",
+              }}
+            />
+          </motion.div>
+        ))}
+
+        {/* Neural Network Pattern */}
+        <svg
+          className="absolute inset-0 w-full h-full opacity-5"
+          viewBox="0 0 1200 800"
+        >
+          {[...Array(12)].map((_, i) => (
+            <motion.circle
+              key={i}
+              cx={100 + i * 100}
+              cy={200 + Math.sin(i) * 100}
+              r="2"
+              fill="#8B5CF6"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: [0, 1, 0] }}
+              transition={{
+                duration: 3,
+                repeat: Infinity,
+                delay: i * 0.2,
+              }}
+            />
+          ))}
+          {[...Array(11)].map((_, i) => (
+            <motion.line
+              key={i}
+              x1={100 + i * 100}
+              y1={200 + Math.sin(i) * 100}
+              x2={200 + i * 100}
+              y2={200 + Math.sin(i + 1) * 100}
+              stroke="#8B5CF6"
+              strokeWidth="1"
+              initial={{ pathLength: 0 }}
+              animate={{ pathLength: 1 }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                repeatType: "reverse",
+                delay: i * 0.1,
+              }}
+            />
+          ))}
+        </svg>
+      </div>
+
+      <div className="container mx-auto max-w-7xl relative z-10">
+        {/* Section Header */}
+        <motion.div
+          className="text-center mb-20"
+          variants={containerVariants}
+          initial="hidden"
+          animate={isInView ? "visible" : "hidden"}
+        >
+          <motion.h2
+            className="text-5xl lg:text-7xl font-bold font-mono mb-6"
+            variants={itemVariants}
+          >
+            <span className="bg-gradient-to-r from-green-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
+              {title}
+            </span>
+          </motion.h2>
+
+          <motion.div
+            className="h-1 w-32 mx-auto bg-gradient-to-r from-green-400 to-purple-600 rounded-full"
+            variants={itemVariants}
+          />
+        </motion.div>
+
+        <div className="grid lg:grid-cols-2 gap-16 items-start">
+          {/* Personal Info Section */}
+          <motion.div
+            className="space-y-8"
+            variants={containerVariants}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+          >
+            {/* Profile Card */}
+            <motion.div
+              className="bg-black/40 backdrop-blur-md border border-gray-700/50 rounded-3xl p-8 relative overflow-hidden"
+              variants={itemVariants}
+              style={{
+                rotateX: rotateX,
+                rotateY: rotateY,
+                transformStyle: "preserve-3d",
+              }}
+            >
+              {/* Floating Avatar */}
+              <div className="relative mb-6">
+                <motion.div
+                  className="w-64 h-64 mx-auto relative"
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {/* Profile Image with Enhanced Shadows */}
+                  <div className="w-full h-full relative">
+                    {personalInfo.image &&
+                      !personalInfo.image.startsWith("mdi:") && (
+                        <>
+                          {/* Main Image Container with Next.js Image */}
+                          <motion.div
+                            className="relative w-full h-full rounded-md overflow-hidden border border-gray-700/50 shadow-[0_0_15px_rgba(0,212,255,0.3)]"
+                            transition={{ duration: 0.3 }}
+                          >
+                            <Image
+                              src={personalInfo.image}
+                              alt={personalInfo.name || "Muhamed Musa"}
+                              fill
+                              className="object-contain"
+                              sizes="128px"
+                              priority
+                              blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMDBENEZGMjAiLz4KPC9zdmc+"
+                            />
+
+                            {/* Rim Light Effect */}
+                            <div className="absolute inset-0 rounded-md bg-gradient-to-br from-transparent via-transparent to-cyan-400/20" />
+                          </motion.div>
+                        </>
+                      )}
+                  </div>
+                </motion.div>
+              </div>
+
+              <motion.h3
+                className="text-2xl font-bold font-mono text-center mb-2 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent"
+                variants={itemVariants}
+              >
+                {personalInfo.name}
+              </motion.h3>
+
+              <motion.p
+                className="text-gray-400 font-mono text-center mb-6"
+                variants={itemVariants}
+              >
+                {personalInfo.title || "Full-Stack Developer & Cloud Architect"}
+              </motion.p>
+
+              <motion.div
+                className="space-y-4 text-gray-300 font-mono text-sm leading-relaxed"
+                variants={itemVariants}
+              >
+                {personalInfo.description?.map((desc, index) => (
+                  <p key={index}>
+                    <Icon icon="mdi:rocket-launch" className="inline mr-2" />
+                    {desc}
+                  </p>
+                )) || (
+                  <>
+                    <p>
+                      <Icon icon="mdi:rocket-launch" className="inline mr-2" />
+                      Passionate developer with 7+ years of experience building
+                      scalable web applications and cloud solutions.
+                    </p>
+                    <p>
+                      <Icon icon="mdi:lightbulb" className="inline mr-2" />I
+                      love turning complex problems into simple, beautiful
+                      solutions that users enjoy and businesses rely on.
+                    </p>
+                    <p>
+                      <Icon icon="mdi:star" className="inline mr-2" />
+                      Constantly learning and exploring new technologies to stay
+                      at the cutting edge of development.
+                    </p>
+                  </>
+                )}
+              </motion.div>
+
+              {/* Stats */}
+              <motion.div
+                className="grid grid-cols-3 gap-4 mt-6 pt-6 border-t border-gray-700/50"
+                variants={itemVariants}
+              >
+                {personalInfo.stats.map((stat, index) => (
+                  <div key={stat.label} className="text-center">
+                    <div className="text-2xl font-bold font-mono bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+                      {stat.value}
+                    </div>
+                    <div className="text-xs text-gray-400 font-mono">
+                      {stat.label}
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            </motion.div>
+          </motion.div>
+
+          {/* Skills Section */}
+          <motion.div
+            className="space-y-8"
+            variants={containerVariants}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+          >
+            <motion.h3
+              className="text-2xl font-bold font-mono text-cyan-400 mb-8"
+              variants={itemVariants}
+            >
+              Technical Skills
+            </motion.h3>
+
+            <div className="space-y-6">
+              {skills.map((skill, index) => (
+                <motion.div
+                  key={skill.name}
+                  className="relative"
+                  variants={itemVariants}
+                  onHoverStart={() => setActiveSkill(skill.name)}
+                  onHoverEnd={() => setActiveSkill(null)}
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="flex items-center gap-3 font-mono text-white">
+                      <Icon icon={skill.icon} className="text-2xl" />
+                      {skill.name}
+                    </span>
+                    <span
+                      className="font-mono text-sm"
+                      style={{ color: skill.color }}
+                    >
+                      {skill.level}%
+                    </span>
+                  </div>
+
+                  {/* Skill Bar */}
+                  <div className="relative h-3 bg-gray-800 rounded-full overflow-hidden">
+                    <motion.div
+                      className="h-full rounded-full"
+                      style={{
+                        background: `linear-gradient(90deg, ${skill.color}, ${skill.color}80)`,
+                      }}
+                      initial={{ width: 0 }}
+                      animate={isInView ? { width: `${skill.level}%` } : {}}
+                      transition={{
+                        duration: 1.5,
+                        delay: index * 0.1,
+                        ease: "easeOut",
+                      }}
+                    />
+
+                    {/* Glowing Effect */}
+                    <motion.div
+                      className="absolute inset-0 rounded-full opacity-50"
+                      style={{
+                        background: `linear-gradient(90deg, transparent, ${skill.color}40, transparent)`,
+                        width: `${skill.level}%`,
+                      }}
+                      animate={{
+                        x: ["-100%", "100%"],
+                      }}
+                      transition={{
+                        duration: 2,
+                        repeat: Infinity,
+                        ease: "linear",
+                        delay: index * 0.2,
+                      }}
+                    />
+                  </div>
+
+                  {/* Technologies Popup */}
+                  {activeSkill === skill.name && (
+                    <motion.div
+                      className="absolute top-full left-0 mt-2 p-4 bg-black/90 backdrop-blur-md border rounded-xl z-10"
+                      style={{ borderColor: skill.color + "50" }}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 10 }}
+                    >
+                      <div className="flex flex-wrap gap-2">
+                        {skill.technologies.map((tech, techIndex) => (
+                          <span
+                            key={tech}
+                            className="px-2 py-1 text-xs font-mono rounded border"
+                            style={{
+                              borderColor: skill.color + "40",
+                              backgroundColor: skill.color + "10",
+                              color: skill.color,
+                            }}
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Download CV Button */}
+            <div className="flex flex-col gap-4">
+              <motion.div className="pt-8" variants={itemVariants}>
+                <motion.button
+                  className="w-full py-4 bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-mono rounded-2xl border border-cyan-500/30 transition-all duration-300"
+                  whileHover={{
+                    scale: 1.02,
+                    boxShadow: "0 0 30px rgba(6, 182, 212, 0.3)",
+                  }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <span className="flex items-center justify-center gap-2">
+                    <Icon icon="mdi:file-document" className="text-lg" />
+                    Download CV
+                    <motion.span
+                      animate={{ y: [0, -3, 0] }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    >
+                      <Icon icon="mdi:download" className="text-lg" />
+                    </motion.span>
+                  </span>
+                </motion.button>
+              </motion.div>
+
+              {/* Experience Timeline */}
+              <motion.div className="space-y-6" variants={itemVariants}>
+                <h3 className="text-2xl font-bold font-mono text-cyan-400 mb-8">
+                  Professional Experience
+                </h3>
+
+                <div className="space-y-4">
+                  {experiences.map((exp, index) => {
+                    const isExpanded = expandedExperiences.has(index);
+                    const isFirst = index === 0;
+
+                    return (
+                      <motion.div
+                        key={exp.title + exp.company}
+                        className="relative pl-8"
+                        initial={{ opacity: 0, x: -50 }}
+                        animate={isInView ? { opacity: 1, x: 0 } : {}}
+                        transition={{ delay: 0.5 + index * 0.1, duration: 0.6 }}
+                      >
+                        {/* Timeline Line */}
+                        <div className="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-cyan-400 to-purple-500" />
+
+                        {/* Timeline Dot */}
+                        <motion.div
+                          className="absolute left-0 top-6 w-4 h-4 rounded-full border-2 transform -translate-x-1/2 cursor-pointer z-10"
+                          style={{
+                            borderColor: exp.color,
+                            backgroundColor: exp.color + "40",
+                          }}
+                          animate={{
+                            scale: isExpanded ? [1, 1.3, 1] : [1, 1.1, 1],
+                            boxShadow: [
+                              `0 0 0 0 ${exp.color}40`,
+                              `0 0 0 ${isExpanded ? 8 : 4}px ${exp.color}10`,
+                              `0 0 0 0 ${exp.color}40`,
+                            ],
+                          }}
+                          transition={{
+                            duration: 2,
+                            repeat: Infinity,
+                            delay: index * 0.3,
+                          }}
+                          onClick={() => toggleExperience(index)}
+                          whileHover={{ scale: 1.2 }}
+                          whileTap={{ scale: 0.9 }}
+                        />
+
+                        {/* Experience Card */}
+                        <motion.div
+                          className="bg-black/20 backdrop-blur-sm border border-gray-700/50 rounded-xl overflow-hidden cursor-pointer"
+                          style={{
+                            borderColor: isExpanded
+                              ? `${exp.color}50`
+                              : undefined,
+                            boxShadow: isExpanded
+                              ? `0 0 20px ${exp.color}20`
+                              : undefined,
+                          }}
+                          whileHover={{
+                            borderColor: `${exp.color}60`,
+                            boxShadow: `0 0 25px ${exp.color}25`,
+                          }}
+                          onClick={() => toggleExperience(index)}
+                        >
+                          {/* Header - Always Visible */}
+                          <div className="p-4">
+                            <div className="flex items-center justify-between">
+                              <div className="flex-1">
+                                <div className="flex items-center gap-3 mb-1">
+                                  <h4 className="font-bold font-mono text-white text-base leading-tight">
+                                    {exp.title}
+                                  </h4>
+                                  {exp.current && (
+                                    <span className="px-2 py-1 text-xs font-mono bg-green-500/20 border border-green-500/50 text-green-300 rounded-full">
+                                      Current
+                                    </span>
+                                  )}
+                                </div>
+                                <p
+                                  className="text-sm font-mono font-semibold"
+                                  style={{ color: exp.color }}
+                                >
+                                  {exp.company}
+                                </p>
+                                <div className="flex flex-wrap gap-2 text-xs text-gray-400 font-mono mt-1">
+                                  <span>{exp.period}</span>
+                                  {exp.duration && (
+                                    <>
+                                      <span>•</span>
+                                      <span>{exp.duration}</span>
+                                    </>
+                                  )}
+                                </div>
+                              </div>
+
+                              {/* Expand/Collapse Icon */}
+                              <motion.div
+                                className="ml-4 p-2 rounded-full bg-gray-800/50 border border-gray-600/30"
+                                animate={{ rotate: isExpanded ? 180 : 0 }}
+                                transition={{ duration: 0.3 }}
+                                whileHover={{
+                                  scale: 1.1,
+                                  backgroundColor: `${exp.color}20`,
+                                }}
+                              >
+                                <Icon
+                                  icon="mdi:chevron-down"
+                                  className="text-lg text-gray-400"
+                                  style={{
+                                    color: isExpanded ? exp.color : undefined,
+                                  }}
+                                />
+                              </motion.div>
+                            </div>
+                          </div>
+
+                          {/* Expandable Content */}
+                          <AnimatePresence>
+                            {isExpanded && (
+                              <motion.div
+                                initial={{ height: 0, opacity: 0 }}
+                                animate={{ height: "auto", opacity: 1 }}
+                                exit={{ height: 0, opacity: 0 }}
+                                transition={{
+                                  duration: 0.3,
+                                  ease: "easeInOut",
+                                }}
+                                className="overflow-hidden"
+                              >
+                                <div className="px-4 pb-4 border-t border-gray-700/30">
+                                  {/* Location and Type */}
+                                  {exp.location && (
+                                    <div className="flex flex-wrap gap-2 text-xs text-gray-500 font-mono mt-3">
+                                      <Icon
+                                        icon="mdi:map-marker"
+                                        className="text-sm"
+                                      />
+                                      <span>{exp.location}</span>
+                                      {exp.type && (
+                                        <>
+                                          <span>•</span>
+                                          <span>{exp.type}</span>
+                                        </>
+                                      )}
+                                    </div>
+                                  )}
+
+                                  {/* Description */}
+                                  <p className="text-gray-300 font-mono text-sm leading-relaxed mt-3">
+                                    {exp.description}
+                                  </p>
+
+                                  {/* Skills */}
+                                  {exp.skills && exp.skills.length > 0 && (
+                                    <div className="mt-4">
+                                      <h5 className="text-xs font-mono text-gray-400 mb-2 flex items-center gap-2">
+                                        <Icon
+                                          icon="mdi:code-tags"
+                                          className="text-sm"
+                                        />
+                                        Technologies & Skills:
+                                      </h5>
+                                      <div className="flex flex-wrap gap-2">
+                                        {exp.skills
+                                          .slice(0, 10)
+                                          .map((skill, skillIndex) => (
+                                            <motion.span
+                                              key={skill}
+                                              className="px-2 py-1 text-xs font-mono rounded border"
+                                              style={{
+                                                borderColor: `${exp.color}40`,
+                                                backgroundColor: `${exp.color}10`,
+                                                color: exp.color,
+                                              }}
+                                              initial={{
+                                                opacity: 0,
+                                                scale: 0.8,
+                                                y: 10,
+                                              }}
+                                              animate={{
+                                                opacity: 1,
+                                                scale: 1,
+                                                y: 0,
+                                              }}
+                                              transition={{
+                                                delay: skillIndex * 0.05,
+                                                duration: 0.2,
+                                              }}
+                                              whileHover={{
+                                                scale: 1.05,
+                                                y: -2,
+                                              }}
+                                            >
+                                              {skill}
+                                            </motion.span>
+                                          ))}
+                                        {exp.skills.length > 10 && (
+                                          <motion.span
+                                            className="px-2 py-1 text-xs font-mono rounded border border-gray-600/50 bg-gray-800/50 text-gray-400"
+                                            initial={{ opacity: 0, scale: 0.8 }}
+                                            animate={{ opacity: 1, scale: 1 }}
+                                            transition={{ delay: 0.5 }}
+                                          >
+                                            +{exp.skills.length - 10} more
+                                          </motion.span>
+                                        )}
+                                      </div>
+                                    </div>
+                                  )}
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </motion.div>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+
+                {/* Instructions */}
+                <motion.div
+                  className="mt-6 p-4 bg-gradient-to-r from-cyan-500/10 via-purple-500/10 to-pink-500/10 backdrop-blur-sm border border-gray-700/50 rounded-xl"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.8, duration: 0.6 }}
+                >
+                  <div className="text-center">
+                    <p className="text-gray-400 font-mono text-sm flex items-center justify-center gap-2">
+                      <Icon
+                        icon="mdi:information"
+                        className="text-lg"
+                        style={{ color: "#00D4FF" }}
+                      />
+                      Click on any experience card or timeline dot to
+                      expand/collapse details
+                    </p>
+                  </div>
+                </motion.div>
+
+                {/* Career Summary */}
+                <motion.div
+                  className="mt-6 p-6 bg-gradient-to-r from-cyan-500/10 via-purple-500/10 to-pink-500/10 backdrop-blur-sm border border-gray-700/50 rounded-2xl"
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 1, duration: 0.6 }}
+                >
+                  <div className="text-center">
+                    <h4 className="text-lg font-bold font-mono text-white mb-2">
+                      Career Journey
+                    </h4>
+                    <p className="text-gray-300 font-mono text-sm">
+                      <span className="text-cyan-400 font-semibold">
+                        7+ years
+                      </span>{" "}
+                      of professional experience •
+                      <span className="text-purple-400 font-semibold">
+                        {" "}
+                        {experiences.length} positions
+                      </span>{" "}
+                      •
+                      <span className="text-pink-400 font-semibold">
+                        {" "}
+                        Multiple tech stacks
+                      </span>
+                    </p>
+                    <div className="mt-4 flex flex-wrap justify-center gap-4 text-xs font-mono text-gray-400">
+                      <span>From Junior Developer to CTO</span>
+                      <span>•</span>
+                      <span>International Experience</span>
+                      <span>•</span>
+                      <span>Leadership & Technical Excellence</span>
+                    </div>
+                  </div>
+                </motion.div>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default About;

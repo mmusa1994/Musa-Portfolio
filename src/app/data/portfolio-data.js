@@ -1,303 +1,613 @@
 export const portfolioData = {
-  hero: {
+  // Personal Information
+  personal: {
     name: "Muhamed Musa",
-    title: "JS Guru",
-    subtitle: "Crafting digital experiences with precision and passion",
+    title: "Full-Stack Developer & Cloud Architect",
+    location: "Sarajevo, Bosnia and Herzegovina",
+    email: "musa@example.com",
+    phone: "+387 60 123 4567",
     description:
-      "I'm a passionate developer who creates modern, scalable web applications using cutting-edge technologies. Let's build something amazing together.",
-    avatarUrl: "/mm.jpg",
-    ctaButtons: [
-      {
-        text: "View My Work",
-        href: "#projects",
-        primary: true,
-      },
-      {
-        text: "Get In Touch",
-        href: "#contact",
-        primary: false,
-      },
-    ],
+      "Passionate developer with 7+ years of experience building scalable web applications and cloud solutions.",
+    tagline:
+      "Transforming ideas into powerful digital solutions with cutting-edge technology",
+    availability: {
+      status: "available", // available, busy, unavailable
+      message: "Currently accepting new clients and exciting opportunities",
+    },
   },
-  about: {
-    title: "About Me",
-    introduction:
-      "A legendary craftsman of digital frontiers, forging powerful applications in the wild territories of modern web development.",
-    description:
-      "I'm a dedicated full-stack developer with a passion for creating innovative digital solutions. With expertise in modern web technologies, I transform ideas into powerful, user-friendly applications that stand the test of time.",
-    experience: [
+
+  // Hero Section Data
+  hero: {
+    codeLines: [
+      { text: "basicInfo(muhamed_musa)", delay: 0.5 },
+      { text: "// Full-Stack Development Expertise", delay: 3.5 },
+      { text: "// Shopify platform expert", delay: 4.5 },
+      { text: "// Performance Optimization Skills", delay: 5.5 },
+      { text: "// Innovative Problem-Solving", delay: 6.5 },
       {
-        role: "Senior Full-Stack Developer",
-        company: "TechCorp Solutions",
-        duration: "2022 - Present",
-        description:
-          "Leading development of enterprise-scale applications, managing teams of 5+ developers, and architecting scalable solutions.",
+        text: "// Strong Understanding of Software Engineering Principles",
+        delay: 7,
       },
-      {
-        role: "Full-Stack Developer",
-        company: "Digital Innovations Inc",
-        duration: "2020 - 2022",
-        description:
-          "Built responsive web applications using React, Node.js, and cloud technologies. Improved performance by 40% across multiple projects.",
-      },
-      {
-        role: "Frontend Developer",
-        company: "Creative Web Studio",
-        duration: "2018 - 2020",
-        description:
-          "Specialized in creating stunning user interfaces and optimizing user experiences for 20+ client projects.",
-      },
-      {
-        role: "Junior Developer",
-        company: "StartupXYZ",
-        duration: "2017 - 2018",
-        description:
-          "Started my journey building modern web applications, focusing on React and JavaScript fundamentals.",
-      },
+      { text: "// Effective Communication and Collaboration", delay: 8 },
+      { text: "// Adaptability to Emerging Technologies", delay: 9 },
+      { text: "// Commitment to Continuous Learning", delay: 10 },
     ],
-    skills: [
+    terminalTitle: "basic-info.js",
+    ctaButton: {
+      text: "Learn More",
+      action: "#about",
+    },
+  },
+
+  // Services Section Data
+  services: {
+    title: "Services",
+    subtitle:
+      "Transforming ideas into powerful digital solutions with cutting-edge technology",
+    list: [
       {
-        name: "JavaScript",
-        icon: "skill-icons:javascript",
-        level: 95,
+        id: "fullstack",
+        title: "Full-Stack Development",
+        description:
+          "End-to-end web application development using cutting-edge technologies. From responsive frontend interfaces to robust backend APIs and database design.",
+        icon: "mdi:rocket-launch",
+        image: "/illustration/dev.avif",
+        technologies: [
+          "React",
+          "Next.js",
+          "Node.js",
+          "Express",
+          "MongoDB",
+          "PostgreSQL",
+        ],
+        features: [
+          "Responsive Design",
+          "API Development",
+          "Database Design",
+          "Performance Optimization",
+          "Testing & Deployment",
+        ],
+        color: "#00D4FF",
+        delay: 0,
       },
       {
-        name: "React",
-        icon: "skill-icons:react-dark",
-        level: 92,
+        id: "ecommerce",
+        title: "E-commerce Solutions",
+        description:
+          "Complete e-commerce platforms with payment integration, inventory management, and analytics. Specializing in Shopify, WooCommerce, and custom solutions.",
+        icon: "mdi:cart",
+        image: "/illustration/shop.avif",
+        technologies: [
+          "Shopify",
+          "WooCommerce",
+          "Stripe",
+          "PayPal",
+          "BigCommerce",
+        ],
+        features: [
+          "Payment Gateway Integration",
+          "Inventory Management",
+          "Order Tracking",
+          "Analytics Dashboard",
+          "Mobile Commerce",
+        ],
+        color: "#FF6B6B",
+        delay: 0.2,
       },
       {
-        name: "Next.js",
-        icon: "skill-icons:nextjs-dark",
-        level: 90,
+        id: "cloud",
+        title: "Cloud Architecture",
+        description:
+          "Scalable cloud infrastructure design and implementation. AWS certified solutions for high availability, security, and cost optimization.",
+        icon: "mdi:cloud",
+        image: "/illustration/aws.png",
+        technologies: ["AWS", "Docker", "Kubernetes", "Terraform", "CI/CD"],
+        features: [
+          "Auto Scaling",
+          "Load Balancing",
+          "Security Implementation",
+          "Cost Optimization",
+          "Monitoring & Logging",
+        ],
+        color: "#4ECDC4",
+        delay: 0.4,
       },
       {
-        name: "Node.js",
-        icon: "skill-icons:nodejs-dark",
-        level: 88,
-      },
-      {
-        name: "Python",
-        icon: "skill-icons:python-dark",
-        level: 85,
-      },
-      {
-        name: "AWS",
-        icon: "skill-icons:aws-dark",
-        level: 82,
-      },
-      {
-        name: "MongoDB",
-        icon: "skill-icons:mongodb",
-        level: 86,
-      },
-      {
-        name: "PostgreSQL",
-        icon: "skill-icons:postgresql-dark",
-        level: 84,
-      },
-      {
-        name: "Docker",
-        icon: "skill-icons:docker",
-        level: 80,
-      },
-      {
-        name: "TypeScript",
-        icon: "skill-icons:typescript",
-        level: 87,
-      },
-      {
-        name: "TailwindCSS",
-        icon: "skill-icons:tailwindcss-dark",
-        level: 93,
-      },
-      {
-        name: "Git",
-        icon: "skill-icons:git",
-        level: 91,
+        id: "consulting",
+        title: "Technical Consulting",
+        description:
+          "Strategic technology guidance for businesses. Architecture reviews, technology stack selection, and performance optimization consultations.",
+        icon: "mdi:lightbulb",
+        image: "/illustration/consulting.avif",
+        technologies: [
+          "Architecture",
+          "Strategy",
+          "Optimization",
+          "Training",
+          "Mentoring",
+        ],
+        features: [
+          "Technology Strategy",
+          "Code Reviews",
+          "Performance Audits",
+          "Team Training",
+          "Best Practices",
+        ],
+        color: "#E74C3C",
+        delay: 1.0,
       },
     ],
     stats: [
+      { value: "20+", label: "Projects Completed", icon: "mdi:rocket-launch" },
+      { value: "7+", label: "Years Experience", icon: "mdi:star" },
+    ],
+  },
+
+  // Projects Section Data
+  projects: {
+    title: "Projects",
+    subtitle:
+      "Showcasing innovative solutions that push the boundaries of technology",
+    categories: [
+      { id: "all", label: "All Projects", icon: "mdi:web" },
+      { id: "web", label: "Web Apps", icon: "mdi:laptop" },
+      { id: "ecommerce", label: "E-commerce", icon: "mdi:cart" },
+      { id: "mobile", label: "Mobile", icon: "mdi:cellphone" },
+      { id: "cloud", label: "Cloud", icon: "mdi:cloud" },
+    ],
+    list: [
       {
-        value: "7+",
-        label: "Years Experience",
+        id: "ecom-platform",
+        title: "Advanced E-commerce Platform",
+        description:
+          "Full-featured e-commerce solution with AI-powered recommendations, real-time inventory, and advanced analytics dashboard.",
+        category: "ecommerce",
+        image:
+          "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&h=400&fit=crop",
+        technologies: ["Next.js", "Node.js", "MongoDB", "Stripe", "AI/ML"],
+        features: [
+          "AI Recommendations",
+          "Real-time Analytics",
+          "Payment Gateway",
+          "Mobile Responsive",
+        ],
+        github: "https://github.com",
+        live: "https://demo.com",
+        status: "Completed",
+        color: "#FF6B6B",
+        year: "2024",
       },
       {
-        value: "50+",
-        label: "Projects Completed",
+        id: "cloud-dashboard",
+        title: "Cloud Infrastructure Dashboard",
+        description:
+          "Comprehensive AWS monitoring dashboard with real-time metrics, cost optimization, and automated scaling recommendations.",
+        category: "cloud",
+        image:
+          "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop",
+        technologies: ["React", "AWS", "Docker", "Kubernetes", "Terraform"],
+        features: [
+          "Real-time Monitoring",
+          "Cost Optimization",
+          "Auto Scaling",
+          "Security Alerts",
+        ],
+        github: "https://github.com",
+        live: "https://demo.com",
+        status: "In Progress",
+        color: "#4ECDC4",
+        year: "2024",
       },
       {
-        value: "25+",
-        label: "Happy Clients",
+        id: "mobile-fitness",
+        title: "Fitness Tracking Mobile App",
+        description:
+          "Cross-platform fitness app with workout tracking, nutrition planning, and social features for fitness enthusiasts.",
+        category: "mobile",
+        image:
+          "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=400&fit=crop",
+        technologies: [
+          "React Native",
+          "Firebase",
+          "GraphQL",
+          "AI/ML",
+          "Maps API",
+        ],
+        features: [
+          "Workout Tracking",
+          "Nutrition Planning",
+          "Social Features",
+          "AI Coach",
+        ],
+        github: "https://github.com",
+        live: "https://demo.com",
+        status: "Completed",
+        color: "#9B59B6",
+        year: "2023",
       },
       {
-        value: "15+",
-        label: "Technologies",
+        id: "saas-platform",
+        title: "SaaS Analytics Platform",
+        description:
+          "Powerful analytics platform for businesses with customizable dashboards, API integrations, and advanced reporting.",
+        category: "web",
+        image:
+          "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop",
+        technologies: ["Vue.js", "Python", "PostgreSQL", "Redis", "Docker"],
+        features: [
+          "Custom Dashboards",
+          "API Integrations",
+          "Advanced Reports",
+          "Multi-tenant",
+        ],
+        github: "https://github.com",
+        live: "https://demo.com",
+        status: "Completed",
+        color: "#00D4FF",
+        year: "2023",
+      },
+      {
+        id: "ai-chatbot",
+        title: "AI-Powered Customer Service Bot",
+        description:
+          "Intelligent chatbot with natural language processing, sentiment analysis, and seamless human handoff capabilities.",
+        category: "web",
+        image:
+          "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?w=600&h=400&fit=crop",
+        technologies: ["React", "Python", "TensorFlow", "NLP", "WebSockets"],
+        features: [
+          "Natural Language Processing",
+          "Sentiment Analysis",
+          "Multi-language",
+          "Human Handoff",
+        ],
+        github: "https://github.com",
+        live: "https://demo.com",
+        status: "Completed",
+        color: "#F39C12",
+        year: "2024",
+      },
+      {
+        id: "crypto-tracker",
+        title: "Cryptocurrency Portfolio Tracker",
+        description:
+          "Real-time crypto portfolio management with advanced charting, news integration, and trading signals.",
+        category: "web",
+        image:
+          "https://images.unsplash.com/photo-1518544866273-fc9a4e39e92e?w=600&h=400&fit=crop",
+        technologies: ["React", "Node.js", "WebSockets", "Chart.js", "APIs"],
+        features: [
+          "Real-time Data",
+          "Advanced Charts",
+          "Portfolio Analysis",
+          "Trading Signals",
+        ],
+        github: "https://github.com",
+        live: "https://demo.com",
+        status: "In Progress",
+        color: "#E74C3C",
+        year: "2024",
       },
     ],
   },
-  services: [
-    {
-      title: "Frontend Development",
-      description:
-        "Creating stunning, responsive user interfaces using React, Next.js, and modern CSS frameworks. Transforming designs into pixel-perfect, interactive experiences.",
-      icon: "material-symbols:web",
-      price: "$75/hr",
-      features: [
-        "Responsive Web Design",
-        "React & Next.js Development",
-        "Modern CSS Frameworks",
-        "Performance Optimization",
-        "Cross-browser Compatibility",
+
+  // About Section Data
+  about: {
+    title: "About Me",
+    personalInfo: {
+      image: "/mm.jpg", // Can be replaced with actual image URL
+      name: "Muhamed Musa",
+      title: "Full-Stack Developer & Cloud Architect",
+      description: [
+        "Passionate developer with 7+ years of experience building scalable web applications and cloud solutions.",
+        "I love turning complex problems into simple, beautiful solutions that users enjoy and businesses rely on.",
+        "Constantly learning and exploring new technologies to stay at the cutting edge of development.",
+      ],
+      stats: [
+        { label: "Projects", value: "25+" },
+        { label: "Years", value: "7+" },
+        { label: "Companies", value: "8+" },
       ],
     },
-    {
-      title: "Backend Development",
-      description:
-        "Building robust, scalable server-side applications with Node.js, Python, and efficient database management. Ensuring your apps run smoothly and securely.",
-      icon: "material-symbols:storage",
-      price: "$80/hr",
-      features: [
-        "API Development & Integration",
-        "Database Design & Management",
-        "Server Architecture",
-        "Security Implementation",
-        "Cloud Infrastructure",
-      ],
-    },
-    {
-      title: "Full-Stack Solutions",
-      description:
-        "End-to-end development from concept to deployment. I handle everything from planning to launch, ensuring seamless integration and optimal performance.",
-      icon: "material-symbols:code",
-      price: "$100/hr",
-      features: [
-        "Complete Project Management",
-        "Frontend & Backend Integration",
-        "DevOps & Deployment",
-        "Testing & Quality Assurance",
-        "Maintenance & Support",
-      ],
-    },
-    {
-      title: "Performance Optimization",
-      description:
-        "Maximizing your application's speed, SEO performance, and scalability. Using cutting-edge tools and best practices to deliver lightning-fast experiences.",
-      icon: "material-symbols:speed",
-      price: "$90/hr",
-      features: [
-        "Core Web Vitals Optimization",
-        "SEO Enhancement",
-        "Bundle Size Reduction",
-        "Database Query Optimization",
-        "CDN & Caching Strategies",
-      ],
-    },
-  ],
-  projects: [
-    {
-      id: 1,
-      title: "E-Commerce Platform",
-      description:
-        "A modern e-commerce solution with advanced features including real-time inventory, payment processing, and admin dashboard.",
-      image: "/project1.jpg",
-      category: "web",
-      technologies: ["Next.js", "Node.js", "MongoDB", "Stripe"],
-      liveUrl: "https://example.com",
-      githubUrl: "https://github.com/example",
-      featured: true,
-    },
-    {
-      id: 2,
-      title: "Task Management App",
-      description:
-        "A collaborative task management application with real-time updates, team collaboration, and advanced filtering.",
-      image: "/project2.jpg",
-      category: "mobile",
-      technologies: ["React", "Express", "PostgreSQL", "Socket.io"],
-      liveUrl: "https://example.com",
-      githubUrl: "https://github.com/example",
-      featured: true,
-    },
-    {
-      id: 3,
-      title: "AI-Powered Analytics",
-      description:
-        "A data analytics platform with AI-driven insights, interactive dashboards, and predictive modeling.",
-      image: "/project3.jpg",
-      category: "ai",
-      technologies: ["Python", "React", "TensorFlow", "AWS"],
-      liveUrl: "https://example.com",
-      githubUrl: "https://github.com/example",
-      featured: false,
-    },
-    {
-      id: 4,
-      title: "Real Estate Platform",
-      description:
-        "A comprehensive real estate platform with property listings, virtual tours, and mortgage calculators.",
-      image: "/project4.jpg",
-      category: "web",
-      technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL"],
-      liveUrl: "https://example.com",
-      githubUrl: "https://github.com/example",
-      featured: true,
-    },
-    {
-      id: 5,
-      title: "Fitness Tracking App",
-      description:
-        "A mobile fitness application with workout tracking, nutrition planning, and social features.",
-      image: "/project5.jpg",
-      category: "mobile",
-      technologies: ["React Native", "Node.js", "MongoDB", "Firebase"],
-      liveUrl: "https://example.com",
-      githubUrl: "https://github.com/example",
-      featured: false,
-    },
-    {
-      id: 6,
-      title: "Blockchain Wallet",
-      description:
-        "A secure cryptocurrency wallet with multi-chain support and DeFi integration.",
-      image: "/project6.jpg",
-      category: "blockchain",
-      technologies: ["React", "Web3.js", "Solidity", "IPFS"],
-      liveUrl: "https://example.com",
-      githubUrl: "https://github.com/example",
-      featured: true,
-    },
-  ],
-  testimonials: [
-    {
-      name: "Sarah Johnson",
-      role: "Product Manager at TechCorp",
-      content:
-        "Muhamed delivered exceptional work on our project. His attention to detail and technical expertise exceeded our expectations.",
-      avatar: "/testimonial1.jpg",
-      rating: 5,
-    },
-    {
-      name: "David Chen",
-      role: "CEO at StartupXYZ",
-      content:
-        "Working with Muhamed was a game-changer for our startup. He built our entire platform from scratch with impressive speed and quality.",
-      avatar: "/testimonial2.jpg",
-      rating: 5,
-    },
-  ],
+    skills: [
+      {
+        name: "Frontend",
+        level: 99,
+        color: "#61DAFB",
+        icon: "mdi:react",
+        technologies: ["React", "Vue.js", "Next.js", "Remix", "TypeScript"],
+      },
+      {
+        name: "Backend",
+        level: 90,
+        color: "#339933",
+        icon: "mdi:nodejs",
+        technologies: ["Node.js", "Python", "C++", "C", "Java"],
+      },
+      {
+        name: "Database",
+        level: 88,
+        color: "#4479A1",
+        icon: "mdi:database",
+        technologies: ["MongoDB", "PostgreSQL", "Redis", "Firebase"],
+      },
+      {
+        name: "Cloud",
+        level: 65,
+        color: "#FF9900",
+        icon: "mdi:cloud",
+        technologies: ["AWS", "Docker", "Kubernetes"],
+      },
+    ],
+    experience: [
+      {
+        title: "Lead Software Engineer & CTO Releasit Business Unit",
+        company: "Shop Circle",
+        period: "Sep 2023 - Present",
+        duration: "1 yr 9 mos",
+        location: "Sarajevo, Bosnia and Herzegovina",
+        type: "Full-time · On-site",
+        description:
+          "Leading engineering team and serving as CTO for Releasit Business Unit, focusing on AI-powered solutions and e-commerce innovations.",
+        skills: [
+          "Shopify",
+          "Artificial Intelligence (AI)",
+          "JavaScript",
+          "Node.js",
+          "PHP",
+          "React.js",
+          "Remix.js",
+          "MySQL",
+          "Amazon Web Services (AWS)",
+          "Amazon DynamoDB",
+          "Apollo GraphQL",
+          "Next.js",
+          "Generative AI Tools",
+        ],
+        color: "#00D4FF",
+        current: true,
+      },
+      {
+        title: "Lead Software Engineer",
+        company: "HulkApps",
+        period: "Sep 2023 - Feb 2025",
+        duration: "1 yr 6 mos",
+        location: "Sarajevo, Bosnia and Herzegovina",
+        type: "Full-time · On-site",
+        description:
+          "Leading development of Shopify applications and e-commerce solutions, architecting scalable systems and mentoring development teams.",
+        skills: [
+          "Next.js",
+          "JavaScript",
+          "Node.js",
+          "Shopify",
+          "React Native",
+          "MongoDB",
+          "React.js",
+          "PostgreSQL",
+          "Vue.js",
+          "Remix.js",
+          "MySQL",
+          "Amazon Web Services (AWS)",
+          "Amazon DynamoDB",
+        ],
+        color: "#FF6B6B",
+        current: true,
+      },
+      {
+        title: "Software Engineer",
+        company: "Ankora",
+        period: "Aug 2022 - Sep 2023",
+        duration: "1 yr 2 mos",
+        location: "Sarajevo, Bosnia and Herzegovina",
+        type: "Full-time",
+        description:
+          "Developed blockchain solutions and modern web applications using cutting-edge technologies. Focused on problem-solving and innovative software architecture.",
+        skills: [
+          "Next.js",
+          "JavaScript",
+          "Node.js",
+          "Apollo GraphQL",
+          "Blockchain",
+          "Problem Solving",
+          "Hasura",
+          "React.js",
+          "MySQL",
+          "NestJS",
+          "TypeScript",
+          "Nx",
+        ],
+        color: "#4ECDC4",
+        current: false,
+      },
+      {
+        title: "Software Engineer",
+        company: "Softhouse Consulting",
+        period: "Apr 2021 - Jul 2022",
+        duration: "1 yr 4 mos",
+        location: "Sarajevo, Bosnia and Herzegovina",
+        type: "Full-time",
+        description:
+          "Developed enterprise applications and consulting solutions for international clients. Specialized in full-stack web development.",
+        skills: ["JavaScript", "Node.js", "React.js", "Vue.js", "MySQL"],
+        color: "#9B59B6",
+        current: false,
+      },
+      {
+        title: "IT Consultant",
+        company: "Softhouse Consulting",
+        period: "May 2021 - Jun 2022",
+        duration: "1 yr 2 mos",
+        location: "Sarajevo, Bosnia and Herzegovina",
+        type: "Consulting",
+        description:
+          "Provided technical consulting services and strategic guidance for software development projects.",
+        skills: ["JavaScript", "Software Architecture", "Technical Consulting"],
+        color: "#E67E22",
+        current: false,
+      },
+      {
+        title: "Software Engineer (Consultant)",
+        company: "Roi Rekrytering",
+        period: "Sep 2021 - Jun 2022",
+        duration: "10 mos",
+        location: "Sweden",
+        type: "Full-time · Remote",
+        description:
+          "Worked as a consultant engineer rented from Softhouse, developing solutions for Swedish clients.",
+        skills: [
+          "JavaScript",
+          "Remote Collaboration",
+          "International Projects",
+        ],
+        color: "#F39C12",
+        current: false,
+      },
+      {
+        title: "Software Developer",
+        company: "Website.ba",
+        period: "Nov 2019 - Apr 2021",
+        duration: "1 yr 6 mos",
+        location: "Sarajevo, Bosnia and Herzegovina",
+        type: "Full-time",
+        description:
+          "Developed modern web applications and e-commerce solutions. Gained expertise in GraphQL and modern React ecosystem.",
+        skills: [
+          "Next.js",
+          "JavaScript",
+          "Apollo GraphQL",
+          "Hasura",
+          "React.js",
+        ],
+        color: "#1ABC9C",
+        current: false,
+      },
+      {
+        title: "Junior Developer",
+        company: "Ant Colony",
+        period: "Jun 2019 - Oct 2019",
+        duration: "5 mos",
+        location: "Sarajevo, Bosnia and Herzegovina",
+        type: "Internship",
+        description:
+          "Started my professional journey as an intern, learning fundamental development skills and working on real projects.",
+        skills: ["JavaScript", "Node.js", "React.js"],
+        color: "#E74C3C",
+        current: false,
+      },
+    ],
+  },
+
+  // Contact Section Data
   contact: {
-    title: "Let's Work Together",
-    description:
-      "Ready to bring your ideas to life? I'm always excited to work on new projects and collaborate with amazing people.",
-    email: "muhamed@example.com",
-    phone: "+1 (555) 123-4567",
-    location: "Available Worldwide",
-    social: {
-      github: "https://github.com/muhamedmusa",
-      linkedin: "https://linkedin.com/in/muhamedmusa",
-      twitter: "https://twitter.com/muhamedmusa",
-      instagram: "https://instagram.com/muhamedmusa",
+    title: "Let's Connect",
+    subtitle:
+      "Ready to bring your ideas to life? Let's discuss your project and create something amazing together.",
+    socialLinks: [
+      {
+        name: "Email",
+        icon: "mdi:email",
+        value: "musa@example.com",
+        color: "#EA4335", // Gmail red
+        link: "mailto:musa@example.com",
+      },
+      {
+        name: "LinkedIn",
+        icon: "mdi:linkedin",
+        value: "linkedin.com/in/muhamedmusa",
+        color: "#0A66C2", // LinkedIn blue
+        link: "https://linkedin.com/in/muhamedmusa",
+      },
+      {
+        name: "GitHub",
+        icon: "mdi:github",
+        value: "github.com/muhamedmusa",
+        color: "#24292F", // GitHub dark
+        link: "https://github.com/muhamedmusa",
+      },
+      {
+        name: "Twitter",
+        icon: "mdi:twitter",
+        value: "@muhamedmusa",
+        color: "#1DA1F2", // Twitter blue
+        link: "https://twitter.com/muhamedmusa",
+      },
+      {
+        name: "WhatsApp",
+        icon: "mdi:whatsapp",
+        value: "+387 60 123 4567",
+        color: "#25D366", // WhatsApp green
+        link: "https://wa.me/38760123456",
+      },
+      {
+        name: "Location",
+        icon: "mdi:map-marker",
+        value: "Sarajevo, Bosnia and Herzegovina",
+        color: "#00D4FF", // Project cyan color
+        link: "https://maps.google.com",
+      },
+    ],
+    form: {
+      fields: [
+        {
+          name: "name",
+          label: "Name",
+          type: "text",
+          required: true,
+          placeholder: "Your full name",
+        },
+        {
+          name: "email",
+          label: "Email",
+          type: "email",
+          required: true,
+          placeholder: "your.email@example.com",
+        },
+        {
+          name: "subject",
+          label: "Subject",
+          type: "text",
+          required: true,
+          placeholder: "Project discussion",
+        },
+        {
+          name: "message",
+          label: "Message",
+          type: "textarea",
+          required: true,
+          placeholder:
+            "Tell me about your project, goals, and how I can help you achieve them...",
+        },
+      ],
+      submitText: "Send Message",
+      footerText: "Usually responds within 24 hours",
     },
+    cta: {
+      title: "Ready to Start Your Project?",
+      description:
+        "Let's turn your ideas into reality with cutting-edge technology and innovative solutions.",
+      buttons: [
+        { text: "Schedule Call", icon: "mdi:phone", type: "primary" },
+        { text: "View Portfolio", icon: "mdi:folder", type: "secondary" },
+      ],
+    },
+  },
+
+  // Navigation Data
+  navigation: {
+    logo: "<Musa/>", // Can be replaced with logo image
+    links: [
+      { name: "Home", href: "#hero" },
+      { name: "Services", href: "#services" },
+      { name: "Projects", href: "#projects" },
+      { name: "About", href: "#about" },
+      { name: "Contact", href: "#contact" },
+    ],
+  },
+
+  // Footer Data
+  footer: {
+    copyright: "© 2024 Muhamed Musa. Built with Next.js & Framer Motion.",
+    tagline: "Designed & Developed with 💜 in Sarajevo",
   },
 };
