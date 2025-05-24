@@ -293,9 +293,9 @@ export const portfolioData = {
 
   // About Section Data
   about: {
-    title: "About Me",
+    title: "About",
     personalInfo: {
-      image: "/mm.jpg", // Can be replaced with actual image URL
+      image: "/faces/mm.jpg", // Can be replaced with actual image URL
       name: "Muhamed Musa",
       title: "Full-Stack Developer & Cloud Architect",
       description: [

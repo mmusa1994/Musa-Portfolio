@@ -20,7 +20,7 @@ const merriweather = Merriweather({
 });
 
 export const metadata = {
-  title: "Western Business Portfolio - Professional Developer",
+  title: "Musa Portfolio",
   description:
     "Premium portfolio showcasing expertise in JavaScript, React, Next.js, Remix, Node.js, and AWS",
 };

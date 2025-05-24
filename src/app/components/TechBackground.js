@@ -28,7 +28,7 @@ const TechBackground = ({ children }) => {
       name: "JavaScript",
       icon: "logos:javascript",
       x: "10%",
-      y: "35%",
+      y: "30%",
       delay: 1,
       color: "#F7DF1E",
     },
