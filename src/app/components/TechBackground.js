@@ -1,8 +1,11 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Icon } from "@iconify/react";
 
 const TechBackground = ({ children }) => {
+  const [cubes, setCubes] = useState([]);
+  const [particles, setParticles] = useState([]);
+
   // Technology icons data with positions and accurate logos
   const techIcons = [
     {
@@ -32,11 +35,10 @@ const TechBackground = ({ children }) => {
     {
       name: "Git",
       icon: "logos:git-icon",
-
       x: "80%",
       y: "70%",
       delay: 1.5,
-      color: "#000000",
+      color: "#F05032",
     },
     {
       name: "React",
@@ -76,7 +78,7 @@ const TechBackground = ({ children }) => {
       x: "12%",
       y: "55%",
       delay: 4,
-      color: "#47A248",
+      color: "#000000",
     },
     {
       name: "PostgreSQL",
@@ -100,25 +102,41 @@ const TechBackground = ({ children }) => {
       x: "82%",
       y: "55%",
       delay: 5.5,
-      color: "#F05032",
+      color: "#47A248",
     },
   ];
 
-  // 3D Cubes data
-  const cubes = Array.from({ length: 15 }, (_, i) => ({
-    id: i,
-    x: Math.random() * 100,
-    y: Math.random() * 100,
-    size: Math.random() * 30 + 15,
-    delay: Math.random() * 5,
-    duration: Math.random() * 15 + 10,
-  }));
+  // Generate random values only on client side
+  useEffect(() => {
+    // Generate cubes
+    const generatedCubes = Array.from({ length: 15 }, (_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      size: Math.random() * 30 + 15,
+      delay: Math.random() * 5,
+      duration: Math.random() * 15 + 10,
+    }));
+    setCubes(generatedCubes);
+
+    // Generate particles
+    const generatedParticles = Array.from({ length: 30 }, (_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      width: Math.random() * 3 + 1,
+      height: Math.random() * 3 + 1,
+      duration: Math.random() * 15 + 10,
+      delay: Math.random() * 5,
+    }));
+    setParticles(generatedParticles);
+  }, []);
 
   const floatingVariants = {
     animate: {
       y: [-15, 15, -15],
       x: [-8, 8, -8],
-      rotate: [0, 360],
+      rotate: [0, 20, 0],
       transition: {
         duration: 12,
         repeat: Infinity,
@@ -129,9 +147,9 @@ const TechBackground = ({ children }) => {
 
   const cubeVariants = {
     animate: {
-      rotateX: [0, 360],
-      rotateY: [0, 360],
-      rotateZ: [0, 180],
+      rotateX: [0, 10, 0],
+      rotateY: [0, 10, 0],
+      rotateZ: [0, 5, 0],
       scale: [0.8, 1.1, 0.8],
       transition: {
         duration: 20,
@@ -263,15 +281,15 @@ const TechBackground = ({ children }) => {
       ))}
 
       {/* Enhanced Floating Particles */}
-      {Array.from({ length: 30 }).map((_, i) => (
+      {particles.map((particle) => (
         <motion.div
-          key={`particle-${i}`}
+          key={`particle-${particle.id}`}
           className="absolute rounded-full opacity-30"
           style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-            width: Math.random() * 3 + 1,
-            height: Math.random() * 3 + 1,
+            left: `${particle.x}%`,
+            top: `${particle.y}%`,
+            width: particle.width,
+            height: particle.height,
             background: `linear-gradient(45deg, #8B5CF6, #06B6D4)`,
           }}
           animate={{
@@ -280,9 +298,9 @@ const TechBackground = ({ children }) => {
             scale: [0.5, 1, 0.5],
           }}
           transition={{
-            duration: Math.random() * 15 + 10,
+            duration: particle.duration,
             repeat: Infinity,
-            delay: Math.random() * 5,
+            delay: particle.delay,
             ease: "linear",
           }}
         />

@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 const Hero = ({ data }) => {
   const codeLines = [
-    { text: "briefIntroduction(musa_muhamed)", delay: 0.5 },
+    { text: "basicInfo(muhamed_musa)", delay: 0.5 },
     { text: "// Full-Stack Development Expertise", delay: 3.5 },
     {
       text: "// Shopify platform expert",
@@ -81,7 +81,7 @@ const Hero = ({ data }) => {
                 <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
                 <div className="w-3 h-3 rounded-full bg-green-500"></div>
                 <span className="ml-4 text-gray-400 text-sm font-mono">
-                  muhamed-musa.js
+                  basic-info.js
                 </span>
               </div>
 
