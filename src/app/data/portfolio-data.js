@@ -53,12 +53,23 @@ export const portfolioData = {
         icon: "mdi:rocket-launch",
         image: "/illustration/dev.avif",
         technologies: [
-          "React",
+          "JavaScript",
           "Next.js",
           "Node.js",
-          "Express",
+          "React",
+          "React Native",
+          "Remix.js",
+          "Vue.js",
+          "Nuxt.js",
+          "Tailwind CSS",
+          "TypeScript",
+          "GraphQL",
+          "Apollo GraphQL",
           "MongoDB",
           "PostgreSQL",
+          "MySQL",
+          "AWS",
+          "Docker",
         ],
         features: [
           "Responsive Design",
@@ -74,16 +85,10 @@ export const portfolioData = {
         id: "ecommerce",
         title: "E-commerce Solutions",
         description:
-          "Complete e-commerce platforms with payment integration, inventory management, and analytics. Specializing in Shopify, WooCommerce, and custom solutions.",
+          "Complete e-commerce platforms with payment integration, inventory management, and analytics. Specializing in Shopify and custom solutions.",
         icon: "mdi:cart",
-        image: "/illustration/shop.avif",
-        technologies: [
-          "Shopify",
-          "WooCommerce",
-          "Stripe",
-          "PayPal",
-          "BigCommerce",
-        ],
+        image: "/illustration/shop.png",
+        technologies: ["Shopify", "Stripe", "PayPal"],
         features: [
           "Payment Gateway Integration",
           "Inventory Management",
@@ -101,7 +106,7 @@ export const portfolioData = {
           "Scalable cloud infrastructure design and implementation. AWS certified solutions for high availability, security, and cost optimization.",
         icon: "mdi:cloud",
         image: "/illustration/aws.png",
-        technologies: ["AWS", "Docker", "Kubernetes", "Terraform", "CI/CD"],
+        technologies: ["AWS", "Docker", "Kubernetes", "CI/CD"],
         features: [
           "Auto Scaling",
           "Load Balancing",
@@ -123,8 +128,8 @@ export const portfolioData = {
           "Architecture",
           "Strategy",
           "Optimization",
-          "Training",
           "Mentoring",
+          "Training",
         ],
         features: [
           "Technology Strategy",
@@ -138,8 +143,9 @@ export const portfolioData = {
       },
     ],
     stats: [
-      { value: "20+", label: "Projects Completed", icon: "mdi:rocket-launch" },
+      { value: "25+", label: "Projects Completed", icon: "mdi:rocket-launch" },
       { value: "7+", label: "Years Experience", icon: "mdi:star" },
+      { value: "8+", label: "Companies Worked With", icon: "mdi:briefcase" },
     ],
   },
 
@@ -507,37 +513,37 @@ export const portfolioData = {
       {
         name: "Email",
         icon: "mdi:email",
-        value: "musa@example.com",
+        value: "muhamed.musa1994@gmail.com",
         color: "#EA4335", // Gmail red
-        link: "mailto:musa@example.com",
+        link: "mailto:muhamed.musa1994@gmail.com",
       },
       {
         name: "LinkedIn",
         icon: "mdi:linkedin",
-        value: "linkedin.com/in/muhamedmusa",
+        value: "linkedin.com/in/muhamed-musa",
         color: "#0A66C2", // LinkedIn blue
-        link: "https://linkedin.com/in/muhamedmusa",
+        link: "https://www.linkedin.com/in/muhamed-musa-2b1521197/",
       },
       {
         name: "GitHub",
         icon: "mdi:github",
-        value: "github.com/muhamedmusa",
+        value: "github.com/mmusa1994",
         color: "#24292F", // GitHub dark
-        link: "https://github.com/muhamedmusa",
+        link: "https://github.com/mmusa1994",
       },
       {
-        name: "Twitter",
-        icon: "mdi:twitter",
-        value: "@muhamedmusa",
-        color: "#1DA1F2", // Twitter blue
-        link: "https://twitter.com/muhamedmusa",
+        name: "Viber",
+        icon: "basil:viber-solid",
+        value: "+387 62 211 128",
+        color: "#7360F2", // Viber purple
+        link: "https://www.viber.com/en/",
       },
       {
         name: "WhatsApp",
         icon: "mdi:whatsapp",
-        value: "+387 60 123 4567",
+        value: "+387 62 211 128",
         color: "#25D366", // WhatsApp green
-        link: "https://wa.me/38760123456",
+        link: "https://wa.me/38762211128",
       },
       {
         name: "Location",

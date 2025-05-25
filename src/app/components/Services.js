@@ -119,7 +119,7 @@ const Services = ({ data }) => {
               onHoverEnd={() => setHoveredIndex(null)}
             >
               <motion.div
-                className="bg-black/40 backdrop-blur-md border border-gray-700/50 rounded-3xl p-6 h-full transition-all duration-500 group-hover:border-gray-600/70 group-hover:bg-black/60"
+                className="flex flex-col justify-between bg-black/40 backdrop-blur-md border border-gray-700/50 rounded-3xl p-6 h-full transition-all duration-500 group-hover:border-gray-600/70 group-hover:bg-black/60"
                 style={{
                   boxShadow:
                     hoveredIndex === index
@@ -395,7 +395,7 @@ const Services = ({ data }) => {
 
         {/* Stats Section */}
         <motion.div
-          className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8"
+          className="mt-20 grid grid-cols-3 md:grid-cols-3 gap-8"
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
