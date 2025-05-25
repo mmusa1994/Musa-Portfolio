@@ -81,8 +81,8 @@ const TechBackground = ({ children }) => {
       color: "#000000",
     },
     {
-      name: "PostgreSQL",
-      icon: "logos:postgresql",
+      name: "Shopify",
+      icon: "logos:shopify",
       x: "77%",
       y: "33%",
       delay: 4.5,
@@ -173,6 +173,13 @@ const TechBackground = ({ children }) => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex items-center justify-center p-8 relative overflow-hidden">
+      {/* Tertiary ultra-smooth layer */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 via-black/25 via-black/15 via-black/9 via-black/5 via-black/3 via-black/1.5 via-black/0.5 to-transparent" />
+
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 via-black/35 via-black/20 via-black/10 via-black/7 via-black/4 via-black/2 via-black/1 to-transparent" />
+      {/* Tertiary ultra-smooth layer */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 via-black/25 via-black/15 via-black/9 via-black/5 via-black/3 via-black/1.5 via-black/0.5 to-transparent" />
+
       {/* Animated Grid Background */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(120,119,198,0.3),transparent_50%)]"></div>

@@ -25,11 +25,11 @@ const Navbar = ({ data }) => {
   // Helper function to get appropriate icon for each section
   function getIconForSection(sectionName) {
     const iconMap = {
-      Home: "mdi:home",
-      Services: "mdi:lightning-bolt",
-      Projects: "mdi:rocket-launch",
-      About: "mdi:laptop",
-      Contact: "mdi:email",
+      Home: "mdi:home-outline",
+      Services: "mdi:tools",
+      Projects: "mdi:folder-multiple-outline",
+      About: "mdi:account-outline",
+      Contact: "mdi:email-outline",
     };
     return iconMap[sectionName] || "mdi:circle";
   }

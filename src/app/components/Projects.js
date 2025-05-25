@@ -6,6 +6,7 @@ import Card from "./Card";
 const Projects = ({ data }) => {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [hoveredProject, setHoveredProject] = useState(null);
+  const [showAllProjects, setShowAllProjects] = useState(false);
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { threshold: 0.1 });
 
@@ -17,10 +18,24 @@ const Projects = ({ data }) => {
     data?.subtitle ||
     "Showcasing innovative solutions that push the boundaries of technology";
 
-  const filteredProjects =
+  const allFilteredProjects =
     selectedCategory === "all"
       ? projects
       : projects.filter((project) => project.category === selectedCategory);
+
+  const filteredProjects = showAllProjects
+    ? allFilteredProjects
+    : allFilteredProjects.slice(0, 3);
+
+  // Reset expanded state when category changes
+  const handleCategoryChange = (categoryId) => {
+    setSelectedCategory(categoryId);
+    setShowAllProjects(false);
+  };
+
+  const toggleShowAllProjects = () => {
+    setShowAllProjects(!showAllProjects);
+  };
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -62,8 +77,14 @@ const Projects = ({ data }) => {
     <section
       id="projects"
       ref={sectionRef}
-      className="min-h-screen py-20 px-4 relative overflow-hidden"
+      className="min-h-screen py-10 px-4 relative overflow-hidden"
     >
+      <div className="absolute inset-0 bg-gradient-to-b from-black via-black/95 via-black/85 via-black/70 via-black/50 via-black/30 via-black/15 via-black/8 via-black/4 via-black/2 to-transparent" />
+      {/* Secondary smooth layer */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/60 via-black/35 via-black/20 via-black/12 via-black/7 via-black/4 via-black/2 via-black/1 to-transparent" />
+      {/* Tertiary ultra-smooth layer */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 via-black/25 via-black/15 via-black/9 via-black/5 via-black/3 via-black/1.5 via-black/0.5 to-transparent" />
+
       {/* Animated Background */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 opacity-5">
@@ -165,7 +186,7 @@ const Projects = ({ data }) => {
               }`}
               variants={categoryVariants}
               animate={selectedCategory === category.id ? "active" : "inactive"}
-              onClick={() => setSelectedCategory(category.id)}
+              onClick={() => handleCategoryChange(category.id)}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -263,7 +284,7 @@ const Projects = ({ data }) => {
                   </div>
 
                   {/* Key Features */}
-                  <div className="mb-6">
+                  <div className="mb-auto">
                     <h4 className="text-sm font-mono text-gray-400 mb-2">
                       Key Features:
                     </h4>
@@ -291,7 +312,7 @@ const Projects = ({ data }) => {
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="flex gap-3">
+                  <div className="flex gap-3 mt-6">
                     <motion.a
                       target="_blank"
                       href={project.github}
@@ -353,31 +374,48 @@ const Projects = ({ data }) => {
         </AnimatePresence>
 
         {/* CTA Section */}
-        <motion.div
-          className="text-center mt-20"
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.6 }}
-        >
-          <motion.button
-            className="px-8 py-4 bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white font-mono rounded-2xl border border-purple-500/30 transition-all duration-300"
-            whileHover={{
-              scale: 1.05,
-              boxShadow: "0 0 30px rgba(139, 92, 246, 0.3)",
-            }}
-            whileTap={{ scale: 0.95 }}
+        {allFilteredProjects.length > 3 && (
+          <motion.div
+            className="text-center mt-20"
+            initial={{ opacity: 0, y: 50 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.6 }}
           >
-            <span className="flex items-center gap-2">
-              View All Projects
-              <motion.span
-                animate={{ x: [0, 5, 0] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              >
-                <Icon icon="mdi:arrow-right" className="text-lg" />
-              </motion.span>
-            </span>
-          </motion.button>
-        </motion.div>
+            <motion.button
+              onClick={toggleShowAllProjects}
+              className="px-8 py-4 bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white font-mono rounded-2xl border border-purple-500/30 transition-all duration-300"
+              whileHover={{
+                scale: 1.05,
+                boxShadow: "0 0 30px rgba(139, 92, 246, 0.3)",
+              }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <span className="flex items-center gap-2">
+                {showAllProjects ? (
+                  <>
+                    Show Less
+                    <motion.span
+                      animate={{ y: [0, -3, 0] }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    >
+                      <Icon icon="mdi:chevron-up" className="text-lg" />
+                    </motion.span>
+                  </>
+                ) : (
+                  <>
+                    View All Projects ({allFilteredProjects.length - 3} more)
+                    <motion.span
+                      animate={{ y: [0, 3, 0] }}
+                      transition={{ duration: 2, repeat: Infinity }}
+                    >
+                      <Icon icon="mdi:chevron-down" className="text-lg" />
+                    </motion.span>
+                  </>
+                )}
+              </span>
+            </motion.button>
+          </motion.div>
+        )}
       </div>
     </section>
   );

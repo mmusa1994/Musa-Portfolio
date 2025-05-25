@@ -194,13 +194,13 @@ const Hero = ({ data }) => {
 
                 {/* Learn More Button */}
                 <motion.div
-                  className="absolute bottom-4 right-4"
+                  className="absolute bottom-4 right-4 cursor-pointer"
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 11, duration: 0.5 }}
                 >
                   <motion.button
-                    className="bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white px-4 py-2 rounded-lg font-mono text-xs border border-cyan-400/30 shadow-lg hover:shadow-cyan-400/20 transition-all duration-300 backdrop-blur-sm"
+                    className="bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white px-4 py-2 rounded-lg font-mono text-xs border border-cyan-400/30 shadow-lg hover:shadow-cyan-400/20 transition-all duration-300 backdrop-blur-sm "
                     whileHover={{
                       scale: 1.05,
                       boxShadow: "0 0 20px rgba(6, 182, 212, 0.4)",
@@ -217,7 +217,6 @@ const Hero = ({ data }) => {
                     }}
                   >
                     <span className="flex items-center gap-2">
-                      <span className="text-cyan-300">$</span>
                       {ctaButton.text}
                       <motion.span
                         animate={{ x: [0, 3, 0] }}

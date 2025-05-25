@@ -68,7 +68,7 @@ const About = ({ data }) => {
     <section
       id="about"
       ref={sectionRef}
-      className="min-h-screen py-20 px-4 relative overflow-hidden"
+      className="min-h-screen py-10 px-4 relative overflow-hidden"
       onMouseMove={handleMouseMove}
     >
       {/* 3D Background Elements */}
@@ -699,21 +699,19 @@ const About = ({ data }) => {
             className="text-2xl font-bold font-mono text-cyan-400 mb-8"
             variants={itemVariants}
           >
-            Elite Development Team
+            Supported with Elite Development Team
           </motion.h3>
 
           <motion.p
             className="text-gray-300 font-mono text-sm leading-relaxed mb-8"
             variants={itemVariants}
           >
-            <Icon icon="mdi:star" className="inline mr-2 text-yellow-400" />
-            My specialized team assembled for{" "}
-            <span className="text-cyan-400 font-semibold">
-              bigger projects
-            </span>{" "}
+            <Icon icon="mdi:star" className="inline mr-2 text-yellow-400" />I
+            cooperate abd lead my specialized team assembled for{" "}
+            <span className="text-cyan-400 font-semibold">bigger projects</span>{" "}
             and{" "}
             <span className="text-purple-400 font-semibold">
-              serious clients
+              serious clients that require the big amount of work
             </span>
             . Each member brings unique expertise for{" "}
             <span className="text-pink-400 font-semibold">special tasks</span>{" "}

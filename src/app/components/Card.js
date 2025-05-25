@@ -78,7 +78,7 @@ const Card = ({
 
         {/* Image Section */}
         {image && (
-          <div className="relative h-48 overflow-hidden">
+          <div className="relative h-52 overflow-hidden">
             <motion.img
               src={image}
               alt={title}
@@ -140,11 +140,11 @@ const Card = ({
         )}
 
         {/* Content Section */}
-        <div className="p-6 space-y-4">
+        <div className="p-6 flex flex-col h-full">
           {/* Title */}
           {title && (
             <motion.h3
-              className="text-xl font-bold text-white font-mono relative"
+              className="text-xl font-bold text-white font-mono relative mb-4"
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: delay + 0.2, duration: 0.5 }}
@@ -164,7 +164,7 @@ const Card = ({
           {/* Description */}
           {description && (
             <motion.p
-              className="text-gray-300 text-sm leading-relaxed font-mono"
+              className="text-gray-300 text-sm leading-relaxed font-mono mb-4"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: delay + 0.3, duration: 0.5 }}
@@ -179,7 +179,7 @@ const Card = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: delay + 0.4, duration: 0.5 }}
-              className="h-full"
+              className="flex-1 flex flex-col"
             >
               {children}
             </motion.div>

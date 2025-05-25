@@ -35,6 +35,8 @@ export default function Home() {
 
       {/* Footer */}
       <footer className="bg-black/50 backdrop-blur-md border-t border-gray-800/50 py-8">
+        {/* Tertiary ultra-smooth layer */}
+
         <div className="container mx-auto px-4 text-center">
           <p className="text-gray-400 font-mono text-sm">
             {portfolioData.footer.copyright}

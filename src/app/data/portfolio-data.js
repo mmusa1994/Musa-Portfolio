@@ -19,7 +19,7 @@ export const portfolioData = {
   // Hero Section Data
   hero: {
     codeLines: [
-      { text: "basicInfo(muhamed_musa)", delay: 0.5 },
+      { text: "whatYouGet(muhamed_musa)", delay: 0.5 },
       { text: "// Full-Stack Development Expertise", delay: 3.5 },
       { text: "// Shopify platform expert", delay: 4.5 },
       { text: "// Performance Optimization Skills", delay: 5.5 },
@@ -356,7 +356,15 @@ export const portfolioData = {
         category: "mobile",
         image:
           "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop",
-        technologies: ["React.js", "JavaScript", "HTML", "CSS", "C"],
+        technologies: [
+          "React.js",
+          "JavaScript",
+          "HTML",
+          "CSS",
+          "C",
+          "React Native",
+          "Advanced Motion Design",
+        ],
         features: [
           "Team Building Games",
           "Performance Analytics",
@@ -721,7 +729,8 @@ export const portfolioData = {
 
   // Footer Data
   footer: {
-    copyright: "© 2024 Muhamed Musa. Built with Next.js & Framer Motion.",
-    tagline: "Designed & Developed with 💜 in Sarajevo",
+    copyright: "© 2025 Muhamed Musa. All rights reserved.",
+    tagline:
+      "Authentic UX Design, Motion Design, Best Practices, Stabile Solutions and Development",
   },
 };

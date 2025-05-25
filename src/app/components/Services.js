@@ -54,9 +54,15 @@ const Services = ({ data }) => {
     <section
       id="services"
       ref={sectionRef}
-      className="min-h-screen py-20 px-4 relative overflow-hidden"
+      className="min-h-screen py-10 px-4 relative overflow-hidden"
       onMouseMove={handleMouseMove}
     >
+      {/* Tertiary ultra-smooth layer */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 via-black/25 via-black/15 via-black/9 via-black/5 via-black/3 via-black/1.5 via-black/0.5 to-transparent" />
+
+      {/* Tertiary ultra-smooth layer */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 via-black/25 via-black/15 via-black/9 via-black/5 via-black/3 via-black/1.5 via-black/0.5 to-transparent" />
+
       {/* Animated Background Elements */}
       <div className="absolute inset-0 pointer-events-none">
         {/* Floating Grid */}
