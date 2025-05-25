@@ -644,7 +644,7 @@ export const portfolioData = {
         name: "GitHub",
         icon: "mdi:github",
         value: "github.com/mmusa1994",
-        color: "#24292F", // GitHub dark
+        color: "#6e5494", // GitHub purple
         link: "https://github.com/mmusa1994",
       },
       {
@@ -709,8 +709,7 @@ export const portfolioData = {
       description:
         "Let's turn your ideas into reality with cutting-edge technology and innovative solutions.",
       buttons: [
-        { text: "Schedule Call", icon: "mdi:phone", type: "primary" },
-        { text: "View Portfolio", icon: "mdi:folder", type: "secondary" },
+        { text: "Schedule Meeting", icon: "mdi:calendar", type: "primary" },
       ],
     },
   },

@@ -194,7 +194,7 @@ const Hero = ({ data }) => {
 
                 {/* Learn More Button */}
                 <motion.div
-                  className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 lg:bottom-4 lg:right-4 cursor-pointer"
+                  className="absolute bottom-1 right-2 sm:bottom-3 sm:right-3 lg:bottom-4 lg:right-4 cursor-pointer"
                   initial={{ opacity: 0, scale: 0.8 }}
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ delay: 11, duration: 0.5 }}

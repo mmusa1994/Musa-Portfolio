@@ -291,7 +291,7 @@ const Navbar = ({ data }) => {
               exit="closed"
             >
               {/* Sidebar Content */}
-              <div className="pt-16 sm:pt-20 px-4 sm:px-6">
+              <div className="pt-20 sm:pt-20 px-4 sm:px-6">
                 {/* Profile Section */}
                 <motion.div
                   className="text-center mb-8 pb-6 border-b border-purple-500/20"
@@ -303,7 +303,7 @@ const Navbar = ({ data }) => {
                     transition={{ duration: 0.3 }}
                   >
                     <motion.div
-                      className="relative w-full h-full rounded-full overflow-hidden border border-gray-700/50 shadow-[0_0_15px_rgba(0,212,255,0.3)]"
+                      className="relative w-full h-full rounded-md overflow-hidden border border-gray-700/50 shadow-[0_0_15px_rgba(0,212,255,0.3)]"
                       transition={{ duration: 0.3 }}
                     >
                       <Image
@@ -363,7 +363,7 @@ const Navbar = ({ data }) => {
 
                 {/* Social Links */}
                 <motion.div
-                  className="mt-8 pt-6 border-t border-purple-500/20"
+                  className="pt-4 border-t border-purple-500/20"
                   variants={itemVariants}
                 >
                   <div className="flex justify-center space-x-4">

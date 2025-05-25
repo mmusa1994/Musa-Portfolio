@@ -54,14 +54,9 @@ const Services = ({ data }) => {
     <section
       id="services"
       ref={sectionRef}
-      className="min-h-screen py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
+      className="min-h-screen py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-black"
       onMouseMove={handleMouseMove}
     >
-      {/* Enhanced Background Gradients */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 via-black/25 via-black/15 via-black/9 via-black/5 via-black/3 via-black/1.5 via-black/0.5 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 via-black/25 via-black/15 via-black/9 via-black/5 via-black/3 via-black/1.5 via-black/0.5 to-transparent" />
-
-      {/* Animated Background Elements */}
       <div className="absolute inset-0 pointer-events-none">
         {/* Responsive Grid */}
         <div className="absolute inset-0 opacity-5">

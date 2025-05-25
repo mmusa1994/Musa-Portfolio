@@ -68,7 +68,7 @@ const About = ({ data }) => {
     <section
       id="about"
       ref={sectionRef}
-      className="min-h-screen py-10 px-4 relative overflow-hidden"
+      className="min-h-screen pb-10 pt-20 px-4 relative overflow-hidden"
       onMouseMove={handleMouseMove}
     >
       {/* 3D Background Elements */}

@@ -5,6 +5,15 @@ import { Icon } from "@iconify/react";
 const TechBackground = ({ children }) => {
   const [cubes, setCubes] = useState([]);
   const [particles, setParticles] = useState([]);
+  const [isMobile, setIsMobile] = useState(false);
+
+  // Check if mobile on mount - efficient and clean
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 640);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   // Technology icons data with positions and accurate logos
   const techIcons = [
@@ -12,7 +21,9 @@ const TechBackground = ({ children }) => {
       name: "AWS",
       icon: "logos:aws",
       x: "10%",
-      y: "15%",
+      y: "10%",
+      xm: "10%",
+      ym: "10%",
       delay: 0,
       color: "#FF9900",
     },
@@ -21,6 +32,8 @@ const TechBackground = ({ children }) => {
       icon: "logos:nodejs-icon",
       x: "85%",
       y: "20%",
+      xm: "30%",
+      ym: "10%",
       delay: 0.5,
       color: "#339933",
     },
@@ -29,6 +42,8 @@ const TechBackground = ({ children }) => {
       icon: "logos:javascript",
       x: "10%",
       y: "30%",
+      xm: "50%",
+      ym: "10%",
       delay: 1,
       color: "#F7DF1E",
     },
@@ -37,6 +52,8 @@ const TechBackground = ({ children }) => {
       icon: "logos:git-icon",
       x: "80%",
       y: "70%",
+      xm: "10%",
+      ym: "85%",
       delay: 1.5,
       color: "#F05032",
     },
@@ -45,6 +62,8 @@ const TechBackground = ({ children }) => {
       icon: "logos:react",
       x: "5%",
       y: "45%",
+      xm: "30%",
+      ym: "85%",
       delay: 2,
       color: "#61DAFB",
     },
@@ -53,6 +72,8 @@ const TechBackground = ({ children }) => {
       icon: "logos:mysql-icon",
       x: "90%",
       y: "45%",
+      xm: "70%",
+      ym: "85%",
       delay: 2.5,
       color: "#4479A1",
     },
@@ -61,6 +82,8 @@ const TechBackground = ({ children }) => {
       icon: "logos:typescript-icon",
       x: "20%",
       y: "25%",
+      xm: "65%",
+      ym: "10%",
       delay: 3,
       color: "#3178C6",
     },
@@ -69,6 +92,8 @@ const TechBackground = ({ children }) => {
       icon: "logos:docker-icon",
       x: "75%",
       y: "85%",
+      xm: "60%",
+      ym: "75%",
       delay: 3.5,
       color: "#2496ED",
     },
@@ -77,6 +102,8 @@ const TechBackground = ({ children }) => {
       icon: "logos:nextjs-icon",
       x: "12%",
       y: "55%",
+      xm: "50%",
+      ym: "85%",
       delay: 4,
       color: "#000000",
     },
@@ -85,6 +112,8 @@ const TechBackground = ({ children }) => {
       icon: "logos:shopify",
       x: "77%",
       y: "33%",
+      xm: "40%",
+      ym: "75%",
       delay: 4.5,
       color: "#336791",
     },
@@ -93,6 +122,8 @@ const TechBackground = ({ children }) => {
       icon: "logos:remix-icon",
       x: "20%",
       y: "65%",
+      xm: "30%",
+      ym: "75%",
       delay: 5,
       color: "#FFFFFF",
     },
@@ -101,6 +132,8 @@ const TechBackground = ({ children }) => {
       icon: "logos:mongodb-icon",
       x: "82%",
       y: "55%",
+      xm: "10%",
+      ym: "75%",
       delay: 5.5,
       color: "#47A248",
     },
@@ -193,8 +226,8 @@ const TechBackground = ({ children }) => {
           key={tech.name}
           className="absolute z-10 pointer-events-none"
           style={{
-            left: tech.x,
-            top: tech.y,
+            left: isMobile ? tech.xm : tech.x,
+            top: isMobile ? tech.ym : tech.y,
           }}
           initial={{ opacity: 0, scale: 0, y: 50 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

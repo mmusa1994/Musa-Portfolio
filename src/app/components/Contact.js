@@ -12,6 +12,8 @@ const Contact = ({ data }) => {
     message: "",
   });
   const [hoveredSocial, setHoveredSocial] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null); // 'success', 'error', null
 
   // Use data from props or fallback to default
   const socialLinks = data?.socialLinks || [];
@@ -27,12 +29,44 @@ const Contact = ({ data }) => {
       ...formData,
       [e.target.name]: e.target.value,
     });
+    // Clear status when user starts typing
+    if (submitStatus) setSubmitStatus(null);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    // Add form submission logic here
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+
+    try {
+      const response = await fetch("/api/send-email", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (response.ok) {
+        setSubmitStatus("success");
+        // Reset form
+        setFormData({
+          name: "",
+          email: "",
+          subject: "",
+          message: "",
+        });
+      } else {
+        throw new Error(result.error || "Failed to send message");
+      }
+    } catch (error) {
+      setSubmitStatus("error");
+      console.error("Error sending message:", error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const containerVariants = {
@@ -314,6 +348,44 @@ const Contact = ({ data }) => {
               Send Message
             </h3>
 
+            {/* Status Messages */}
+            {submitStatus === "success" && (
+              <motion.div
+                className="mb-6 p-4 bg-green-500/20 border border-green-500/50 rounded-lg"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+              >
+                <div className="flex items-center gap-2">
+                  <Icon
+                    icon="mdi:check-circle"
+                    className="text-green-400 text-lg"
+                  />
+                  <p className="text-green-300 font-mono text-sm">
+                    Message sent successfully! I&apos;ll get back to you soon.
+                  </p>
+                </div>
+              </motion.div>
+            )}
+
+            {submitStatus === "error" && (
+              <motion.div
+                className="mb-6 p-4 bg-red-500/20 border border-red-500/50 rounded-lg"
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+              >
+                <div className="flex items-center gap-2">
+                  <Icon
+                    icon="mdi:alert-circle"
+                    className="text-red-400 text-lg"
+                  />
+                  <p className="text-red-300 font-mono text-sm">
+                    Failed to send message. Please try again or contact me
+                    directly.
+                  </p>
+                </div>
+              </motion.div>
+            )}
+
             <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
               {(
                 formConfig.fields || [
@@ -359,7 +431,8 @@ const Contact = ({ data }) => {
                       onChange={handleInputChange}
                       required={field.required}
                       rows={4}
-                      className="w-full p-3 sm:p-4 bg-black/30 border border-gray-600/50 rounded-lg sm:rounded-xl font-mono text-white placeholder-gray-500 focus:border-cyan-500/50 focus:outline-none transition-all duration-300 resize-none text-sm sm:text-base"
+                      disabled={isSubmitting}
+                      className="w-full p-3 sm:p-4 bg-black/30 border border-gray-600/50 rounded-lg sm:rounded-xl font-mono text-white placeholder-gray-500 focus:border-cyan-500/50 focus:outline-none transition-all duration-300 resize-none text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed"
                       placeholder={field.placeholder}
                       whileFocus={{ scale: 1.01 }}
                     />
@@ -370,7 +443,8 @@ const Contact = ({ data }) => {
                       value={formData[field.name]}
                       onChange={handleInputChange}
                       required={field.required}
-                      className="w-full p-3 sm:p-4 bg-black/30 border border-gray-600/50 rounded-lg sm:rounded-xl font-mono text-white placeholder-gray-500 focus:border-cyan-500/50 focus:outline-none transition-all duration-300 text-sm sm:text-base"
+                      disabled={isSubmitting}
+                      className="w-full p-3 sm:p-4 bg-black/30 border border-gray-600/50 rounded-lg sm:rounded-xl font-mono text-white placeholder-gray-500 focus:border-cyan-500/50 focus:outline-none transition-all duration-300 text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed"
                       placeholder={field.placeholder}
                       whileFocus={{ scale: 1.01 }}
                     />
@@ -381,25 +455,47 @@ const Contact = ({ data }) => {
               {/* Submit Button - Responsive */}
               <motion.button
                 type="submit"
-                className="w-full py-3 sm:py-4 bg-gradient-to-r from-pink-600 to-yellow-600 hover:from-pink-500 hover:to-yellow-500 text-white font-mono rounded-xl sm:rounded-2xl border border-pink-500/30 transition-all duration-300 text-sm sm:text-base"
+                disabled={isSubmitting}
+                className="w-full py-3 sm:py-4 bg-gradient-to-r from-pink-600 to-yellow-600 hover:from-pink-500 hover:to-yellow-500 text-white font-mono rounded-xl sm:rounded-2xl border border-pink-500/30 transition-all duration-300 text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed"
                 variants={itemVariants}
-                whileHover={{
-                  scale: 1.02,
-                  boxShadow: "0 0 30px rgba(236, 72, 153, 0.3)",
-                }}
-                whileTap={{ scale: 0.98 }}
+                whileHover={
+                  !isSubmitting
+                    ? {
+                        scale: 1.02,
+                        boxShadow: "0 0 30px rgba(236, 72, 153, 0.3)",
+                      }
+                    : {}
+                }
+                whileTap={!isSubmitting ? { scale: 0.98 } : {}}
               >
                 <span className="flex items-center justify-center gap-1.5 sm:gap-2">
-                  {formConfig.submitText || "Send Message"}
-                  <motion.span
-                    animate={{ x: [0, 5, 0] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                  >
-                    <Icon
-                      icon="mdi:rocket-launch"
-                      className="text-base sm:text-lg"
-                    />
-                  </motion.span>
+                  {isSubmitting ? (
+                    <>
+                      <motion.div
+                        className="w-4 h-4 border-2 border-white border-t-transparent rounded-full"
+                        animate={{ rotate: 360 }}
+                        transition={{
+                          duration: 1,
+                          repeat: Infinity,
+                          ease: "linear",
+                        }}
+                      />
+                      Sending...
+                    </>
+                  ) : (
+                    <>
+                      {formConfig.submitText || "Send Message"}
+                      <motion.span
+                        animate={{ x: [0, 5, 0] }}
+                        transition={{ duration: 2, repeat: Infinity }}
+                      >
+                        <Icon
+                          icon="mdi:rocket-launch"
+                          className="text-base sm:text-lg"
+                        />
+                      </motion.span>
+                    </>
+                  )}
                 </span>
               </motion.button>
             </form>
@@ -447,6 +543,18 @@ const Contact = ({ data }) => {
               ).map((button, index) => (
                 <motion.button
                   key={button.text}
+                  onClick={() => {
+                    if (button.text === "Schedule Call") {
+                      window.open(
+                        "https://calendly.com/muhamed-musa",
+                        "_blank"
+                      );
+                    } else {
+                      document
+                        .getElementById("projects")
+                        ?.scrollIntoView({ behavior: "smooth" });
+                    }
+                  }}
                   className={`px-4 sm:px-6 py-2.5 sm:py-3 font-mono rounded-lg sm:rounded-xl transition-all duration-300 text-sm sm:text-base ${
                     button.type === "primary"
                       ? "bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white"
