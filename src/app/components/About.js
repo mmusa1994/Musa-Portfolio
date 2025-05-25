@@ -397,8 +397,10 @@ const About = ({ data }) => {
 
             {/* Download CV Button - Responsive */}
             <motion.div className="pt-6 sm:pt-8" variants={itemVariants}>
-              <motion.button
-                className="w-full py-3 sm:py-4 bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-mono rounded-xl sm:rounded-2xl border border-cyan-500/30 transition-all duration-300 text-sm sm:text-base"
+              <motion.a
+                href="/Muhamed_Musa_-_Software_Engineer (1).pdf"
+                download="Muhamed_Musa_CV.pdf"
+                className="block w-full py-3 sm:py-4 bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-mono rounded-xl sm:rounded-2xl border border-cyan-500/30 transition-all duration-300 text-sm sm:text-base text-center cursor-pointer"
                 whileHover={{
                   scale: 1.02,
                   boxShadow: "0 0 30px rgba(6, 182, 212, 0.3)",
@@ -421,7 +423,7 @@ const About = ({ data }) => {
                     />
                   </motion.span>
                 </span>
-              </motion.button>
+              </motion.a>
             </motion.div>
           </motion.div>
         </div>
