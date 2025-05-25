@@ -10,14 +10,7 @@ const Projects = ({ data }) => {
   const isInView = useInView(sectionRef, { threshold: 0.1 });
 
   // Use data from props or fallback to default
-  const categories = data?.categories || [
-    { id: "all", label: "All Projects", icon: "mdi:web" },
-    { id: "web", label: "Web Apps", icon: "mdi:laptop" },
-    { id: "ecommerce", label: "E-commerce", icon: "mdi:cart" },
-    { id: "mobile", label: "Mobile", icon: "mdi:cellphone" },
-    { id: "cloud", label: "Cloud", icon: "mdi:cloud" },
-  ];
-
+  const categories = data?.categories;
   const projects = data?.list || [];
   const title = data?.title || "Projects";
   const subtitle =
@@ -217,16 +210,19 @@ const Projects = ({ data }) => {
                   title={project.title}
                   description={project.description}
                   image={project.image}
+                  icon={project.icon}
                   delay={index * 0.1}
                   className="h-full group"
                 >
                   {/* Project Status Badge */}
                   <div className="absolute top-4 left-4">
                     <span
-                      className={`px-3 py-1 text-xs font-mono rounded-full border ${
+                      className={`px-3 py-1 text-xs font-mono rounded-md border ${
                         project.status === "Completed"
-                          ? "bg-green-500/20 border-green-500/50 text-green-300"
-                          : "bg-yellow-500/20 border-yellow-500/50 text-yellow-300"
+                          ? "bg-green-500/50 border-green-500/80 text-green-300"
+                          : project.status === "Active"
+                          ? "bg-blue-500/50 border-blue-500/80 text-blue-300"
+                          : "bg-yellow-500/50 border-yellow-500/80 text-yellow-300"
                       }`}
                     >
                       {project.status}
@@ -297,6 +293,7 @@ const Projects = ({ data }) => {
                   {/* Action Buttons */}
                   <div className="flex gap-3">
                     <motion.a
+                      target="_blank"
                       href={project.github}
                       className="flex-1 py-2 px-4 rounded-lg font-mono text-xs border text-center transition-all duration-300"
                       style={{
@@ -317,6 +314,7 @@ const Projects = ({ data }) => {
 
                     <motion.a
                       href={project.live}
+                      target="_blank"
                       className="flex-1 py-2 px-4 rounded-lg font-mono text-xs text-center transition-all duration-300"
                       style={{
                         backgroundColor: `${project.color}20`,

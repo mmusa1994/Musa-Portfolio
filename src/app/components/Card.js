@@ -5,6 +5,7 @@ const Card = ({
   title,
   description,
   image,
+  icon,
   delay = 0,
   className = "",
   onClick = null,
@@ -89,6 +90,31 @@ const Card = ({
             {/* Image Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
+            {/* Icon Overlay */}
+            {icon && (
+              <motion.div
+                className="absolute bottom-3 right-3 z-20"
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: delay + 0.6, duration: 0.4 }}
+                whileHover={{ scale: 1.1 }}
+              >
+                <div className="relative">
+                  {/* White background circle */}
+                  <div className="w-10 h-10 bg-white rounded-md shadow-lg flex items-center justify-center border-2 border-white/90">
+                    <img
+                      src={icon}
+                      alt={`${title} icon`}
+                      className="w-8 h-8 object-contain rounded-md"
+                    />
+                  </div>
+
+                  {/* Subtle shadow */}
+                  <div className="absolute inset-0 bg-black/10 rounded-full blur-sm -z-10" />
+                </div>
+              </motion.div>
+            )}
+
             {/* Floating Particles over Image */}
             {[...Array(5)].map((_, i) => (
               <motion.div
@@ -153,6 +179,7 @@ const Card = ({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: delay + 0.4, duration: 0.5 }}
+              className="h-full"
             >
               {children}
             </motion.div>
