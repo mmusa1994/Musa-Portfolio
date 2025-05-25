@@ -33,15 +33,13 @@ export default function Home() {
       {/* Contact Section */}
       <Contact data={portfolioData.contact} />
 
-      {/* Footer */}
-      <footer className="bg-black/50 backdrop-blur-md border-t border-gray-800/50 py-8">
-        {/* Tertiary ultra-smooth layer */}
-
-        <div className="container mx-auto px-4 text-center">
-          <p className="text-gray-400 font-mono text-sm">
+      {/* Footer - Responsive */}
+      <footer className="bg-black/50 backdrop-blur-md border-t border-gray-800/50 py-6 sm:py-8">
+        <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
+          <p className="text-gray-400 font-mono text-xs sm:text-sm">
             {portfolioData.footer.copyright}
           </p>
-          <p className="text-gray-500 font-mono text-xs mt-2">
+          <p className="text-gray-500 font-mono text-xs mt-1 sm:mt-2 px-2">
             {portfolioData.footer.tagline}
           </p>
         </div>

@@ -77,32 +77,31 @@ const Projects = ({ data }) => {
     <section
       id="projects"
       ref={sectionRef}
-      className="min-h-screen py-10 px-4 relative overflow-hidden"
+      className="min-h-screen py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
     >
+      {/* Enhanced Background Gradients */}
       <div className="absolute inset-0 bg-gradient-to-b from-black via-black/95 via-black/85 via-black/70 via-black/50 via-black/30 via-black/15 via-black/8 via-black/4 via-black/2 to-transparent" />
-      {/* Secondary smooth layer */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/60 via-black/35 via-black/20 via-black/12 via-black/7 via-black/4 via-black/2 via-black/1 to-transparent" />
-      {/* Tertiary ultra-smooth layer */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 via-black/25 via-black/15 via-black/9 via-black/5 via-black/3 via-black/1.5 via-black/0.5 to-transparent" />
 
-      {/* Animated Background */}
+      {/* Animated Background - Responsive */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 opacity-5">
-          {/* Hexagon Pattern */}
+          {/* Responsive Hexagon Pattern */}
           <div
             className="absolute inset-0"
             style={{
               backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 20l-10-17.32L0 20l10 17.32L20 20z' fill='%23ffffff' fill-opacity='0.1'/%3E%3C/svg%3E")`,
-              backgroundSize: "40px 40px",
+              backgroundSize: "25px 25px sm:30px sm:30px lg:40px lg:40px",
             }}
           />
         </div>
 
-        {/* Floating Code Snippets */}
+        {/* Floating Code Snippets - Responsive */}
         {[...Array(8)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute font-mono text-xs opacity-10 pointer-events-none"
+            className="absolute font-mono text-xs sm:text-sm opacity-10 pointer-events-none hidden sm:block"
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
@@ -134,15 +133,15 @@ const Projects = ({ data }) => {
       </div>
 
       <div className="container mx-auto max-w-7xl relative z-10">
-        {/* Section Header */}
+        {/* Section Header - Responsive */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16 lg:mb-20"
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
           <motion.h2
-            className="text-5xl lg:text-7xl font-bold font-mono mb-6"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold font-mono mb-4 sm:mb-6"
             initial={{ opacity: 0, y: 50 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, ease: "easeOut" }}
@@ -153,14 +152,14 @@ const Projects = ({ data }) => {
           </motion.h2>
 
           <motion.div
-            className="h-1 w-32 mx-auto bg-gradient-to-r from-purple-400 to-cyan-400 rounded-full mb-6"
+            className="h-1 w-20 sm:w-24 lg:w-32 mx-auto bg-gradient-to-r from-purple-400 to-cyan-400 rounded-full mb-4 sm:mb-6"
             initial={{ scaleX: 0 }}
             animate={isInView ? { scaleX: 1 } : {}}
             transition={{ duration: 0.8, delay: 0.3 }}
           />
 
           <motion.p
-            className="text-xl text-gray-300 max-w-3xl mx-auto font-mono"
+            className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-300 max-w-2xl lg:max-w-3xl mx-auto font-mono px-4"
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
@@ -169,9 +168,9 @@ const Projects = ({ data }) => {
           </motion.p>
         </motion.div>
 
-        {/* Category Filter */}
+        {/* Category Filter - Responsive */}
         <motion.div
-          className="flex flex-wrap justify-center gap-4 mb-12"
+          className="flex flex-wrap justify-center gap-2 sm:gap-3 lg:gap-4 mb-8 sm:mb-10 lg:mb-12 px-2"
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
@@ -179,7 +178,7 @@ const Projects = ({ data }) => {
           {categories.map((category, index) => (
             <motion.button
               key={category.id}
-              className={`px-6 py-3 rounded-2xl font-mono text-sm border transition-all duration-300 ${
+              className={`px-3 sm:px-4 lg:px-6 py-2 sm:py-2.5 lg:py-3 rounded-xl sm:rounded-2xl font-mono text-xs sm:text-sm border transition-all duration-300 ${
                 selectedCategory === category.id
                   ? "bg-gradient-to-r from-purple-500/20 to-cyan-500/20 border-purple-500/50 text-purple-300"
                   : "bg-black/20 border-gray-600/50 text-gray-400 hover:border-purple-500/30 hover:text-purple-400"
@@ -187,18 +186,24 @@ const Projects = ({ data }) => {
               variants={categoryVariants}
               animate={selectedCategory === category.id ? "active" : "inactive"}
               onClick={() => handleCategoryChange(category.id)}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
             >
-              <span className="flex items-center gap-2">
-                <Icon icon={category.icon} className="text-lg" />
-                {category.label}
+              <span className="flex items-center gap-1 sm:gap-2">
+                <Icon
+                  icon={category.icon}
+                  className="text-sm sm:text-base lg:text-lg"
+                />
+                <span className="hidden sm:inline">{category.label}</span>
+                <span className="sm:hidden">
+                  {category.label.split(" ")[0]}
+                </span>
               </span>
 
               {/* Active indicator */}
               {selectedCategory === category.id && (
                 <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-cyan-500/10 rounded-2xl -z-10"
+                  className="absolute inset-0 bg-gradient-to-r from-purple-500/10 to-cyan-500/10 rounded-xl sm:rounded-2xl -z-10"
                   layoutId="categoryIndicator"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
@@ -209,11 +214,11 @@ const Projects = ({ data }) => {
           ))}
         </motion.div>
 
-        {/* Projects Grid */}
+        {/* Projects Grid - Responsive */}
         <AnimatePresence mode="wait">
           <motion.div
             key={selectedCategory}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 lg:gap-8"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
@@ -373,42 +378,54 @@ const Projects = ({ data }) => {
           </motion.div>
         </AnimatePresence>
 
-        {/* CTA Section */}
+        {/* CTA Section - Responsive */}
         {allFilteredProjects.length > 3 && (
           <motion.div
-            className="text-center mt-20"
+            className="text-center mt-16 sm:mt-20 lg:mt-24"
             initial={{ opacity: 0, y: 50 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
             <motion.button
               onClick={toggleShowAllProjects}
-              className="px-8 py-4 bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white font-mono rounded-2xl border border-purple-500/30 transition-all duration-300"
+              className="px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-purple-600 to-cyan-600 hover:from-purple-500 hover:to-cyan-500 text-white font-mono rounded-xl sm:rounded-2xl border border-purple-500/30 transition-all duration-300"
               whileHover={{
-                scale: 1.05,
+                scale: 1.02,
                 boxShadow: "0 0 30px rgba(139, 92, 246, 0.3)",
               }}
-              whileTap={{ scale: 0.95 }}
+              whileTap={{ scale: 0.98 }}
             >
-              <span className="flex items-center gap-2">
+              <span className="flex items-center gap-1 sm:gap-2 text-sm sm:text-base">
                 {showAllProjects ? (
                   <>
-                    Show Less
+                    <span className="hidden sm:inline">Show Less</span>
+                    <span className="sm:hidden">Less</span>
                     <motion.span
                       animate={{ y: [0, -3, 0] }}
                       transition={{ duration: 2, repeat: Infinity }}
                     >
-                      <Icon icon="mdi:chevron-up" className="text-lg" />
+                      <Icon
+                        icon="mdi:chevron-up"
+                        className="text-base sm:text-lg"
+                      />
                     </motion.span>
                   </>
                 ) : (
                   <>
-                    View All Projects ({allFilteredProjects.length - 3} more)
+                    <span className="hidden sm:inline">
+                      View All Projects ({allFilteredProjects.length - 3} more)
+                    </span>
+                    <span className="sm:hidden">
+                      View All ({allFilteredProjects.length - 3})
+                    </span>
                     <motion.span
                       animate={{ y: [0, 3, 0] }}
                       transition={{ duration: 2, repeat: Infinity }}
                     >
-                      <Icon icon="mdi:chevron-down" className="text-lg" />
+                      <Icon
+                        icon="mdi:chevron-down"
+                        className="text-base sm:text-lg"
+                      />
                     </motion.span>
                   </>
                 )}

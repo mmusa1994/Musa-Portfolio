@@ -151,16 +151,16 @@ const About = ({ data }) => {
         </svg>
       </div>
 
-      <div className="container mx-auto max-w-7xl relative z-10">
-        {/* Section Header */}
+      <div className="container mx-auto max-w-7xl relative z-10 px-4 sm:px-6 lg:px-8">
+        {/* Section Header - Responsive */}
         <motion.div
-          className="text-center mb-20"
+          className="text-center mb-12 sm:mb-16 lg:mb-20"
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
           <motion.h2
-            className="text-5xl lg:text-7xl font-bold font-mono mb-6"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold font-mono mb-4 sm:mb-6"
             variants={itemVariants}
           >
             <span className="bg-gradient-to-r from-green-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
@@ -169,22 +169,22 @@ const About = ({ data }) => {
           </motion.h2>
 
           <motion.div
-            className="h-1 w-32 mx-auto bg-gradient-to-r from-green-400 to-purple-600 rounded-full"
+            className="h-1 w-20 sm:w-24 lg:w-32 mx-auto bg-gradient-to-r from-green-400 to-purple-600 rounded-full"
             variants={itemVariants}
           />
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16 items-start">
-          {/* Personal Info Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-start">
+          {/* Personal Info Section - Responsive */}
           <motion.div
-            className="space-y-8"
+            className="space-y-6 sm:space-y-8"
             variants={containerVariants}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
           >
-            {/* Profile Card */}
+            {/* Profile Card - Responsive */}
             <motion.div
-              className="bg-black/40 backdrop-blur-md border border-gray-700/50 rounded-3xl p-8 relative overflow-hidden"
+              className="bg-black/40 backdrop-blur-md border border-gray-700/50 rounded-2xl sm:rounded-3xl p-6 sm:p-8 relative overflow-hidden"
               variants={itemVariants}
               style={{
                 rotateX: rotateX,
@@ -192,11 +192,11 @@ const About = ({ data }) => {
                 transformStyle: "preserve-3d",
               }}
             >
-              {/* Floating Avatar */}
-              <div className="relative mb-6">
+              {/* Floating Avatar - Responsive */}
+              <div className="relative mb-4 sm:mb-6">
                 <motion.div
-                  className="w-64 h-64 mx-auto relative"
-                  whileHover={{ scale: 1.1 }}
+                  className="w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64 mx-auto relative"
+                  whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.3 }}
                 >
                   {/* Profile Image with Enhanced Shadows */}
@@ -229,21 +229,21 @@ const About = ({ data }) => {
               </div>
 
               <motion.h3
-                className="text-2xl font-bold font-mono text-center mb-2 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent"
+                className="text-xl sm:text-2xl font-bold font-mono text-center mb-2 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent"
                 variants={itemVariants}
               >
                 {personalInfo.name}
               </motion.h3>
 
               <motion.p
-                className="text-gray-400 font-mono text-center mb-6"
+                className="text-gray-400 font-mono text-center mb-4 sm:mb-6 text-sm sm:text-base"
                 variants={itemVariants}
               >
                 {personalInfo.title || "Full-Stack Developer & Cloud Architect"}
               </motion.p>
 
               <motion.div
-                className="space-y-4 text-gray-300 font-mono text-sm leading-relaxed"
+                className="space-y-3 sm:space-y-4 text-gray-300 font-mono text-xs sm:text-sm leading-relaxed"
                 variants={itemVariants}
               >
                 {personalInfo.description?.map((desc, index) => (
@@ -272,40 +272,40 @@ const About = ({ data }) => {
                 )}
               </motion.div>
 
-              {/* Stats */}
+              {/* Stats - Responsive */}
               <motion.div
-                className="grid grid-cols-3 gap-4 mt-6 pt-6 border-t border-gray-700/50"
+                className="grid grid-cols-3 gap-2 sm:gap-4 mt-4 sm:mt-6 pt-4 sm:pt-6 border-t border-gray-700/50"
                 variants={itemVariants}
               >
-                {personalInfo.stats.map((stat, index) => (
+                {personalInfo.stats?.map((stat, index) => (
                   <div key={stat.label} className="text-center">
-                    <div className="text-2xl font-bold font-mono bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+                    <div className="text-lg sm:text-xl lg:text-2xl font-bold font-mono bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
                       {stat.value}
                     </div>
                     <div className="text-xs text-gray-400 font-mono">
                       {stat.label}
                     </div>
                   </div>
-                ))}
+                )) || []}
               </motion.div>
             </motion.div>
           </motion.div>
 
-          {/* Skills Section */}
+          {/* Skills Section - Responsive */}
           <motion.div
-            className="space-y-8"
+            className="space-y-6 sm:space-y-8"
             variants={containerVariants}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
           >
             <motion.h3
-              className="text-2xl font-bold font-mono text-cyan-400 mb-8"
+              className="text-xl sm:text-2xl font-bold font-mono text-cyan-400 mb-6 sm:mb-8"
               variants={itemVariants}
             >
               Technical Skills
             </motion.h3>
 
-            <div className="space-y-6">
+            <div className="space-y-4 sm:space-y-6">
               {skills.map((skill, index) => (
                 <motion.div
                   key={skill.name}
@@ -314,21 +314,24 @@ const About = ({ data }) => {
                   onHoverStart={() => setActiveSkill(skill.name)}
                   onHoverEnd={() => setActiveSkill(null)}
                 >
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="flex items-center gap-3 font-mono text-white">
-                      <Icon icon={skill.icon} className="text-2xl" />
+                  <div className="flex items-center justify-between mb-2 sm:mb-3">
+                    <span className="flex items-center gap-2 sm:gap-3 font-mono text-white text-sm sm:text-base">
+                      <Icon
+                        icon={skill.icon}
+                        className="text-lg sm:text-xl lg:text-2xl"
+                      />
                       {skill.name}
                     </span>
                     <span
-                      className="font-mono text-sm"
+                      className="font-mono text-xs sm:text-sm"
                       style={{ color: skill.color }}
                     >
                       {skill.level}%
                     </span>
                   </div>
 
-                  {/* Skill Bar */}
-                  <div className="relative h-3 bg-gray-800 rounded-full overflow-hidden">
+                  {/* Skill Bar - Responsive */}
+                  <div className="relative h-2 sm:h-3 bg-gray-800 rounded-full overflow-hidden">
                     <motion.div
                       className="h-full rounded-full"
                       style={{
@@ -362,20 +365,20 @@ const About = ({ data }) => {
                     />
                   </div>
 
-                  {/* Technologies Popup */}
+                  {/* Technologies Popup - Responsive */}
                   {activeSkill === skill.name && (
                     <motion.div
-                      className="absolute top-full left-0 mt-2 p-4 bg-black/90 backdrop-blur-md border rounded-xl z-10"
+                      className="absolute top-full left-0 right-0 sm:right-auto mt-2 p-3 sm:p-4 bg-black/90 backdrop-blur-md border rounded-xl z-10 max-w-xs sm:max-w-sm"
                       style={{ borderColor: skill.color + "50" }}
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
                     >
-                      <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap gap-1.5 sm:gap-2">
                         {skill.technologies.map((tech, techIndex) => (
                           <span
                             key={tech}
-                            className="px-2 py-1 text-xs font-mono rounded border"
+                            className="px-1.5 py-0.5 sm:px-2 sm:py-1 text-xs font-mono rounded border"
                             style={{
                               borderColor: skill.color + "40",
                               backgroundColor: skill.color + "10",
@@ -392,24 +395,30 @@ const About = ({ data }) => {
               ))}
             </div>
 
-            {/* Download CV Button */}
-            <motion.div className="pt-8" variants={itemVariants}>
+            {/* Download CV Button - Responsive */}
+            <motion.div className="pt-6 sm:pt-8" variants={itemVariants}>
               <motion.button
-                className="w-full py-4 bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-mono rounded-2xl border border-cyan-500/30 transition-all duration-300"
+                className="w-full py-3 sm:py-4 bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-mono rounded-xl sm:rounded-2xl border border-cyan-500/30 transition-all duration-300 text-sm sm:text-base"
                 whileHover={{
                   scale: 1.02,
                   boxShadow: "0 0 30px rgba(6, 182, 212, 0.3)",
                 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <span className="flex items-center justify-center gap-2">
-                  <Icon icon="mdi:file-document" className="text-lg" />
+                <span className="flex items-center justify-center gap-1.5 sm:gap-2">
+                  <Icon
+                    icon="mdi:file-document"
+                    className="text-base sm:text-lg"
+                  />
                   Download CV
                   <motion.span
                     animate={{ y: [0, -3, 0] }}
                     transition={{ duration: 2, repeat: Infinity }}
                   >
-                    <Icon icon="mdi:download" className="text-lg" />
+                    <Icon
+                      icon="mdi:download"
+                      className="text-base sm:text-lg"
+                    />
                   </motion.span>
                 </span>
               </motion.button>

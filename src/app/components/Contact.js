@@ -68,17 +68,18 @@ const Contact = ({ data }) => {
     <section
       id="contact"
       ref={sectionRef}
-      className="min-h-screen py-10 px-4 relative overflow-hidden"
+      className="min-h-screen py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden"
     >
+      {/* Enhanced Background */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 via-black/25 via-black/15 via-black/9 via-black/5 via-black/3 via-black/1.5 via-black/0.5 to-transparent" />
 
-      {/* Animated Background */}
+      {/* Animated Background - Responsive */}
       <div className="absolute inset-0 pointer-events-none">
-        {/* Floating Email Icons */}
+        {/* Floating Email Icons - Hidden on mobile */}
         {[...Array(10)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute text-4xl opacity-5"
+            className="absolute text-2xl sm:text-3xl lg:text-4xl opacity-5 hidden sm:block"
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
@@ -105,24 +106,24 @@ const Contact = ({ data }) => {
                   "mdi:laptop",
                 ][i % 5]
               }
-              className="text-4xl"
+              className="text-2xl sm:text-3xl lg:text-4xl"
             />
           </motion.div>
         ))}
 
-        {/* Connection Lines */}
+        {/* Connection Lines - Responsive */}
         <svg
-          className="absolute inset-0 w-full h-full opacity-10"
+          className="absolute inset-0 w-full h-full opacity-5 sm:opacity-10"
           viewBox="0 0 1200 800"
         >
-          {[...Array(5)].map((_, i) => (
+          {[...Array(3)].map((_, i) => (
             <motion.path
               key={i}
               d={`M${200 + i * 200},100 Q${400 + i * 100},300 ${
                 600 + i * 100
               },200 T${800 + i * 100},400`}
               stroke="url(#gradient)"
-              strokeWidth="2"
+              strokeWidth="1"
               fill="none"
               initial={{ pathLength: 0 }}
               animate={{ pathLength: 1 }}
@@ -144,15 +145,15 @@ const Contact = ({ data }) => {
       </div>
 
       <div className="container mx-auto max-w-7xl relative z-10">
-        {/* Section Header */}
+        {/* Section Header - Responsive */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16 lg:mb-20"
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
           <motion.h2
-            className="text-5xl lg:text-7xl font-bold font-mono mb-6"
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold font-mono mb-4 sm:mb-6"
             variants={itemVariants}
           >
             <span className="bg-gradient-to-r from-pink-500 via-red-500 to-yellow-500 bg-clip-text text-transparent">
@@ -161,51 +162,51 @@ const Contact = ({ data }) => {
           </motion.h2>
 
           <motion.div
-            className="h-1 w-32 mx-auto bg-gradient-to-r from-pink-500 to-yellow-500 rounded-full mb-6"
+            className="h-1 w-20 sm:w-24 lg:w-32 mx-auto bg-gradient-to-r from-pink-500 to-yellow-500 rounded-full mb-4 sm:mb-6"
             variants={itemVariants}
           />
 
           <motion.p
-            className="text-xl text-gray-300 max-w-3xl mx-auto font-mono"
+            className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-300 max-w-2xl lg:max-w-3xl mx-auto font-mono px-4"
             variants={itemVariants}
           >
             {subtitle}
           </motion.p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16">
-          {/* Contact Info & Social Links */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16">
+          {/* Contact Info & Social Links - Responsive */}
           <motion.div
-            className="space-y-8"
+            className="space-y-6 sm:space-y-8"
             variants={containerVariants}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
           >
             <motion.div
-              className="bg-black/40 backdrop-blur-md border border-gray-700/50 rounded-3xl p-8"
+              className="bg-black/40 backdrop-blur-md border border-gray-700/50 rounded-2xl sm:rounded-3xl p-6 sm:p-8"
               variants={itemVariants}
             >
-              <h3 className="text-2xl font-bold font-mono text-cyan-400 mb-8 text-center">
+              <h3 className="text-xl sm:text-2xl font-bold font-mono text-cyan-400 mb-6 sm:mb-8 text-center">
                 Get In Touch
               </h3>
 
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-6">
                 {socialLinks.map((social, index) => (
                   <motion.a
                     key={social.name}
                     href={social.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="block p-4 bg-black/20 backdrop-blur-sm border border-gray-700/50 rounded-2xl transition-all duration-300 hover:border-gray-600/70"
+                    className="block p-3 sm:p-4 bg-black/20 backdrop-blur-sm border border-gray-700/50 rounded-xl sm:rounded-2xl transition-all duration-300 hover:border-gray-600/70"
                     variants={itemVariants}
                     onHoverStart={() => setHoveredSocial(social.name)}
                     onHoverEnd={() => setHoveredSocial(null)}
-                    whileHover={{ scale: 1.02, x: 10 }}
-                    whileTap={{ scale: 0.98 }}
+                    whileHover={{ scale: 1.01, x: 5 }}
+                    whileTap={{ scale: 0.99 }}
                   >
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-3 sm:gap-4">
                       <motion.div
-                        className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl"
+                        className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl flex items-center justify-center text-lg sm:text-xl lg:text-2xl flex-shrink-0"
                         style={{
                           background:
                             hoveredSocial === social.name
@@ -220,7 +221,7 @@ const Contact = ({ data }) => {
                       >
                         <Icon
                           icon={social.icon}
-                          className="text-2xl"
+                          className="text-lg sm:text-xl lg:text-2xl"
                           style={{
                             color:
                               social.name === "GitHub"
@@ -230,12 +231,12 @@ const Contact = ({ data }) => {
                         />
                       </motion.div>
 
-                      <div className="flex-1">
-                        <h4 className="font-mono text-white font-semibold">
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-mono text-white font-semibold text-sm sm:text-base">
                           {social.name}
                         </h4>
                         <p
-                          className="font-mono text-sm"
+                          className="font-mono text-xs sm:text-sm truncate"
                           style={{ color: social.color }}
                         >
                           {social.value}
@@ -243,20 +244,23 @@ const Contact = ({ data }) => {
                       </div>
 
                       <motion.div
-                        className="text-gray-400"
+                        className="text-gray-400 flex-shrink-0"
                         animate={{
-                          x: hoveredSocial === social.name ? 5 : 0,
+                          x: hoveredSocial === social.name ? 3 : 0,
                         }}
                         transition={{ duration: 0.2 }}
                       >
-                        <Icon icon="mdi:arrow-right" className="text-lg" />
+                        <Icon
+                          icon="mdi:arrow-right"
+                          className="text-base sm:text-lg"
+                        />
                       </motion.div>
                     </div>
 
                     {/* Hover Glow Effect */}
                     {hoveredSocial === social.name && (
                       <motion.div
-                        className="absolute inset-0 rounded-2xl pointer-events-none"
+                        className="absolute inset-0 rounded-xl sm:rounded-2xl pointer-events-none"
                         style={{
                           background: `linear-gradient(135deg, ${social.color}10, transparent)`,
                         }}
@@ -270,14 +274,14 @@ const Contact = ({ data }) => {
               </div>
             </motion.div>
 
-            {/* Availability Status */}
+            {/* Availability Status - Responsive */}
             <motion.div
-              className="bg-black/40 backdrop-blur-md border border-gray-700/50 rounded-3xl p-6"
+              className="bg-black/40 backdrop-blur-md border border-gray-700/50 rounded-2xl sm:rounded-3xl p-4 sm:p-6"
               variants={itemVariants}
             >
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3 sm:gap-4">
                 <motion.div
-                  className="w-4 h-4 bg-green-500 rounded-full"
+                  className="w-3 h-3 sm:w-4 sm:h-4 bg-green-500 rounded-full flex-shrink-0"
                   animate={{
                     scale: [1, 1.2, 1],
                     opacity: [1, 0.7, 1],
@@ -287,11 +291,11 @@ const Contact = ({ data }) => {
                     repeat: Infinity,
                   }}
                 />
-                <div>
-                  <h4 className="font-mono text-green-400 font-semibold">
+                <div className="min-w-0">
+                  <h4 className="font-mono text-green-400 font-semibold text-sm sm:text-base">
                     Available for Projects
                   </h4>
-                  <p className="font-mono text-gray-400 text-sm">
+                  <p className="font-mono text-gray-400 text-xs sm:text-sm">
                     Currently accepting new clients and exciting opportunities
                   </p>
                 </div>
@@ -299,18 +303,18 @@ const Contact = ({ data }) => {
             </motion.div>
           </motion.div>
 
-          {/* Contact Form */}
+          {/* Contact Form - Responsive */}
           <motion.div
-            className="bg-black/40 backdrop-blur-md border border-gray-700/50 rounded-3xl p-8"
+            className="bg-black/40 backdrop-blur-md border border-gray-700/50 rounded-2xl sm:rounded-3xl p-6 sm:p-8"
             variants={formVariants}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
           >
-            <h3 className="text-2xl font-bold font-mono text-cyan-400 mb-8 text-center">
+            <h3 className="text-xl sm:text-2xl font-bold font-mono text-cyan-400 mb-6 sm:mb-8 text-center">
               Send Message
             </h3>
 
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
               {(
                 formConfig.fields || [
                   {
@@ -345,7 +349,7 @@ const Contact = ({ data }) => {
                 ]
               ).map((field) => (
                 <motion.div key={field.name} variants={itemVariants}>
-                  <label className="block font-mono text-gray-300 text-sm mb-2">
+                  <label className="block font-mono text-gray-300 text-xs sm:text-sm mb-2">
                     {field.label} {field.required && "*"}
                   </label>
                   {field.type === "textarea" ? (
@@ -354,10 +358,10 @@ const Contact = ({ data }) => {
                       value={formData[field.name]}
                       onChange={handleInputChange}
                       required={field.required}
-                      rows={6}
-                      className="w-full p-4 bg-black/30 border border-gray-600/50 rounded-xl font-mono text-white placeholder-gray-500 focus:border-cyan-500/50 focus:outline-none transition-all duration-300 resize-none"
+                      rows={4}
+                      className="w-full p-3 sm:p-4 bg-black/30 border border-gray-600/50 rounded-lg sm:rounded-xl font-mono text-white placeholder-gray-500 focus:border-cyan-500/50 focus:outline-none transition-all duration-300 resize-none text-sm sm:text-base"
                       placeholder={field.placeholder}
-                      whileFocus={{ scale: 1.02 }}
+                      whileFocus={{ scale: 1.01 }}
                     />
                   ) : (
                     <motion.input
@@ -366,18 +370,18 @@ const Contact = ({ data }) => {
                       value={formData[field.name]}
                       onChange={handleInputChange}
                       required={field.required}
-                      className="w-full p-4 bg-black/30 border border-gray-600/50 rounded-xl font-mono text-white placeholder-gray-500 focus:border-cyan-500/50 focus:outline-none transition-all duration-300"
+                      className="w-full p-3 sm:p-4 bg-black/30 border border-gray-600/50 rounded-lg sm:rounded-xl font-mono text-white placeholder-gray-500 focus:border-cyan-500/50 focus:outline-none transition-all duration-300 text-sm sm:text-base"
                       placeholder={field.placeholder}
-                      whileFocus={{ scale: 1.02 }}
+                      whileFocus={{ scale: 1.01 }}
                     />
                   )}
                 </motion.div>
               ))}
 
-              {/* Submit Button */}
+              {/* Submit Button - Responsive */}
               <motion.button
                 type="submit"
-                className="w-full py-4 bg-gradient-to-r from-pink-600 to-yellow-600 hover:from-pink-500 hover:to-yellow-500 text-white font-mono rounded-2xl border border-pink-500/30 transition-all duration-300"
+                className="w-full py-3 sm:py-4 bg-gradient-to-r from-pink-600 to-yellow-600 hover:from-pink-500 hover:to-yellow-500 text-white font-mono rounded-xl sm:rounded-2xl border border-pink-500/30 transition-all duration-300 text-sm sm:text-base"
                 variants={itemVariants}
                 whileHover={{
                   scale: 1.02,
@@ -385,21 +389,24 @@ const Contact = ({ data }) => {
                 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <span className="flex items-center justify-center gap-2">
+                <span className="flex items-center justify-center gap-1.5 sm:gap-2">
                   {formConfig.submitText || "Send Message"}
                   <motion.span
                     animate={{ x: [0, 5, 0] }}
                     transition={{ duration: 2, repeat: Infinity }}
                   >
-                    <Icon icon="mdi:rocket-launch" className="text-lg" />
+                    <Icon
+                      icon="mdi:rocket-launch"
+                      className="text-base sm:text-lg"
+                    />
                   </motion.span>
                 </span>
               </motion.button>
             </form>
 
-            {/* Form Footer */}
+            {/* Form Footer - Responsive */}
             <motion.p
-              className="text-center text-gray-400 font-mono text-xs mt-6"
+              className="text-center text-gray-400 font-mono text-xs sm:text-sm mt-4 sm:mt-6"
               variants={itemVariants}
             >
               {formConfig.footerText || "Usually responds within 24 hours"}
@@ -407,27 +414,27 @@ const Contact = ({ data }) => {
           </motion.div>
         </div>
 
-        {/* CTA Section */}
+        {/* CTA Section - Responsive */}
         <motion.div
-          className="text-center mt-20"
+          className="text-center mt-16 sm:mt-20"
           variants={itemVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
           <motion.div
-            className="bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-cyan-500/10 backdrop-blur-md border border-gray-700/50 rounded-3xl p-8"
-            whileHover={{ scale: 1.02 }}
+            className="bg-gradient-to-r from-pink-500/10 via-purple-500/10 to-cyan-500/10 backdrop-blur-md border border-gray-700/50 rounded-2xl sm:rounded-3xl p-6 sm:p-8"
+            whileHover={{ scale: 1.01 }}
             transition={{ duration: 0.3 }}
           >
-            <h3 className="text-2xl font-bold font-mono text-white mb-4">
+            <h3 className="text-lg sm:text-xl lg:text-2xl font-bold font-mono text-white mb-3 sm:mb-4">
               {ctaData.title || "Ready to Start Your Project?"}
             </h3>
-            <p className="text-gray-300 font-mono mb-6">
+            <p className="text-sm sm:text-base text-gray-300 font-mono mb-4 sm:mb-6 px-2">
               {ctaData.description ||
                 "Let's turn your ideas into reality with cutting-edge technology and innovative solutions."}
             </p>
 
-            <div className="flex flex-wrap justify-center gap-4">
+            <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4">
               {(
                 ctaData.buttons || [
                   { text: "Schedule Call", icon: "mdi:phone", type: "primary" },
@@ -440,16 +447,16 @@ const Contact = ({ data }) => {
               ).map((button, index) => (
                 <motion.button
                   key={button.text}
-                  className={`px-6 py-3 font-mono rounded-xl transition-all duration-300 ${
+                  className={`px-4 sm:px-6 py-2.5 sm:py-3 font-mono rounded-lg sm:rounded-xl transition-all duration-300 text-sm sm:text-base ${
                     button.type === "primary"
                       ? "bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white"
                       : "border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10"
                   }`}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                 >
-                  <span className="flex items-center gap-2">
-                    <Icon icon={button.icon} className="text-lg" />
+                  <span className="flex items-center justify-center gap-1.5 sm:gap-2">
+                    <Icon icon={button.icon} className="text-base sm:text-lg" />
                     {button.text}
                   </span>
                 </motion.button>

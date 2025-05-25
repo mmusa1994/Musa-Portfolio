@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Icon } from "@iconify/react";
+import Image from "next/image";
 
 const Navbar = ({ data }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -160,12 +161,12 @@ const Navbar = ({ data }) => {
         animate={{ y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
-        <div className="container mx-auto px-6 py-4">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center justify-between">
             {/* Logo */}
             <motion.div
-              className="font-mono text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent"
+              className="font-mono text-xl lg:text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
@@ -173,7 +174,7 @@ const Navbar = ({ data }) => {
             </motion.div>
 
             {/* Desktop Menu */}
-            <div className="flex items-center space-x-8">
+            <div className="flex items-center space-x-6 xl:space-x-8">
               {navItems.map((item, index) => (
                 <motion.button
                   key={item.id}
@@ -219,7 +220,7 @@ const Navbar = ({ data }) => {
           <div className="lg:hidden flex items-center justify-between">
             {/* Mobile Logo */}
             <motion.div
-              className="font-mono text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent"
+              className="font-mono text-lg sm:text-xl font-bold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent"
               whileHover={{ scale: 1.05 }}
             >
               {logo}
@@ -227,7 +228,7 @@ const Navbar = ({ data }) => {
 
             {/* Hamburger Menu */}
             <motion.button
-              className="relative p-2 z-50"
+              className="relative p-2 z-50 touch-manipulation"
               onClick={() => setIsOpen(!isOpen)}
               variants={hamburgerVariants}
               animate={isOpen ? "open" : "closed"}
@@ -283,22 +284,41 @@ const Navbar = ({ data }) => {
 
             {/* Sidebar */}
             <motion.div
-              className="fixed top-0 right-0 h-full w-80 bg-gradient-to-br from-black/90 via-purple-900/50 to-black/90 backdrop-blur-xl border-l border-purple-500/30 z-40 lg:hidden"
+              className="fixed top-0 right-0 h-full w-72 sm:w-80 bg-gradient-to-br from-black/90 via-purple-900/50 to-black/90 backdrop-blur-xl border-l border-purple-500/30 z-40 lg:hidden"
               variants={sidebarVariants}
               initial="closed"
               animate="open"
               exit="closed"
             >
               {/* Sidebar Content */}
-              <div className="pt-20 px-6">
+              <div className="pt-16 sm:pt-20 px-4 sm:px-6">
                 {/* Profile Section */}
                 <motion.div
                   className="text-center mb-8 pb-6 border-b border-purple-500/20"
                   variants={itemVariants}
                 >
-                  <div className="w-16 h-16 mx-auto mb-4 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full flex items-center justify-center text-2xl">
-                    <Icon icon="mdi:laptop" className="text-2xl text-white" />
-                  </div>
+                  <motion.div
+                    className="w-16 h-16 mx-auto mb-4 relative"
+                    whileHover={{ scale: 1.05 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <motion.div
+                      className="relative w-full h-full rounded-full overflow-hidden border border-gray-700/50 shadow-[0_0_15px_rgba(0,212,255,0.3)]"
+                      transition={{ duration: 0.3 }}
+                    >
+                      <Image
+                        src="/faces/mm.jpg"
+                        alt="Muhamed Musa"
+                        fill
+                        className="object-cover"
+                        sizes="64px"
+                        quality={95}
+                      />
+
+                      {/* Rim Light Effect */}
+                      <div className="absolute inset-0 rounded-full bg-gradient-to-br from-transparent via-transparent to-cyan-400/20" />
+                    </motion.div>
+                  </motion.div>
                   <h3 className="font-mono text-white text-lg">Muhamed Musa</h3>
                   <p className="font-mono text-gray-400 text-sm">
                     Full-Stack Developer
@@ -348,19 +368,60 @@ const Navbar = ({ data }) => {
                 >
                   <div className="flex justify-center space-x-4">
                     {[
-                      { icon: "mdi:briefcase", href: "#" },
-                      { icon: "mdi:github", href: "#" },
-                      { icon: "mdi:chat", href: "#" },
-                      { icon: "mdi:email", href: "#" },
+                      {
+                        icon: "mdi:github",
+                        href: "https://github.com/mmusa1994",
+                        color: "#FFFFFF",
+                        name: "GitHub",
+                      },
+                      {
+                        icon: "mdi:linkedin",
+                        href: "https://www.linkedin.com/in/muhamed-musa-2b1521197/",
+                        color: "#0A66C2",
+                        name: "LinkedIn",
+                      },
+                      {
+                        icon: "mdi:email",
+                        href: "mailto:muhamed.musa1994@gmail.com",
+                        color: "#EA4335",
+                        name: "Email",
+                      },
+                      {
+                        icon: "mdi:whatsapp",
+                        href: "https://wa.me/38762211128",
+                        color: "#25D366",
+                        name: "WhatsApp",
+                      },
                     ].map((social, index) => (
-                      <motion.button
-                        key={index}
-                        className="w-12 h-12 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-500/30 rounded-xl flex items-center justify-center text-xl hover:scale-110 transition-transform"
-                        whileHover={{ scale: 1.1 }}
+                      <motion.a
+                        key={social.name}
+                        href={social.href}
+                        target={
+                          social.href.startsWith("mailto:") ? "_self" : "_blank"
+                        }
+                        rel={
+                          social.href.startsWith("mailto:")
+                            ? ""
+                            : "noopener noreferrer"
+                        }
+                        className="w-12 h-12 backdrop-blur-md border border-gray-600/30 rounded-xl flex items-center justify-center text-xl hover:scale-110 transition-all duration-300"
+                        style={{
+                          backgroundColor: `${social.color}15`,
+                          borderColor: `${social.color}30`,
+                        }}
+                        whileHover={{
+                          scale: 1.1,
+                          backgroundColor: `${social.color}25`,
+                          borderColor: `${social.color}50`,
+                        }}
                         whileTap={{ scale: 0.9 }}
                       >
-                        <Icon icon={social.icon} className="text-xl" />
-                      </motion.button>
+                        <Icon
+                          icon={social.icon}
+                          className="text-xl"
+                          style={{ color: social.color }}
+                        />
+                      </motion.a>
                     ))}
                   </div>
                 </motion.div>
