@@ -32,7 +32,7 @@ const TechBackground = ({ children }) => {
       icon: "logos:nodejs-icon",
       x: "85%",
       y: "20%",
-      xm: "30%",
+      xm: "35%",
       ym: "10%",
       delay: 0.5,
       color: "#339933",
@@ -42,7 +42,7 @@ const TechBackground = ({ children }) => {
       icon: "logos:javascript",
       x: "10%",
       y: "30%",
-      xm: "50%",
+      xm: "52%",
       ym: "10%",
       delay: 1,
       color: "#F7DF1E",
@@ -52,7 +52,7 @@ const TechBackground = ({ children }) => {
       icon: "logos:git-icon",
       x: "80%",
       y: "70%",
-      xm: "10%",
+      xm: "20%",
       ym: "85%",
       delay: 1.5,
       color: "#F05032",
@@ -62,8 +62,8 @@ const TechBackground = ({ children }) => {
       icon: "logos:react",
       x: "5%",
       y: "45%",
-      xm: "30%",
-      ym: "85%",
+      xm: "20%",
+      ym: "20%",
       delay: 2,
       color: "#61DAFB",
     },
@@ -72,8 +72,8 @@ const TechBackground = ({ children }) => {
       icon: "logos:mysql-icon",
       x: "90%",
       y: "45%",
-      xm: "70%",
-      ym: "85%",
+      xm: "40%",
+      ym: "75%",
       delay: 2.5,
       color: "#4479A1",
     },
@@ -82,7 +82,7 @@ const TechBackground = ({ children }) => {
       icon: "logos:typescript-icon",
       x: "20%",
       y: "25%",
-      xm: "65%",
+      xm: "70%",
       ym: "10%",
       delay: 3,
       color: "#3178C6",
@@ -102,8 +102,8 @@ const TechBackground = ({ children }) => {
       icon: "logos:nextjs-icon",
       x: "12%",
       y: "55%",
-      xm: "50%",
-      ym: "85%",
+      xm: "60%",
+      ym: "20%",
       delay: 4,
       color: "#000000",
     },
@@ -113,7 +113,7 @@ const TechBackground = ({ children }) => {
       x: "77%",
       y: "33%",
       xm: "40%",
-      ym: "75%",
+      ym: "85%",
       delay: 4.5,
       color: "#336791",
     },
@@ -122,8 +122,8 @@ const TechBackground = ({ children }) => {
       icon: "logos:remix-icon",
       x: "20%",
       y: "65%",
-      xm: "30%",
-      ym: "75%",
+      xm: "42%",
+      ym: "20%",
       delay: 5,
       color: "#FFFFFF",
     },
@@ -132,7 +132,7 @@ const TechBackground = ({ children }) => {
       icon: "logos:mongodb-icon",
       x: "82%",
       y: "55%",
-      xm: "10%",
+      xm: "20%",
       ym: "75%",
       delay: 5.5,
       color: "#47A248",
@@ -258,7 +258,11 @@ const TechBackground = ({ children }) => {
               />
 
               {/* Icon Background */}
-              <div className="relative bg-gray-900/95 backdrop-blur-md border border-gray-700/50 rounded-2xl p-5 shadow-2xl hover:shadow-3xl transition-all duration-300">
+              <div
+                className={`relative bg-gray-900/95 backdrop-blur-md border border-gray-700/50 rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-300
+                   ${isMobile ? "p-4" : "p-5"}
+                  `}
+              >
                 {/* Icon */}
                 <div className="flex flex-col items-center space-y-2">
                   <Icon
@@ -266,9 +270,11 @@ const TechBackground = ({ children }) => {
                     className="text-4xl"
                     style={{ color: tech.color }}
                   />
-                  <div className="text-xs font-mono text-gray-300 text-center whitespace-nowrap font-medium">
-                    {tech.name}
-                  </div>
+                  {!isMobile && (
+                    <div className="text-xs font-mono text-gray-300 text-center whitespace-nowrap font-medium">
+                      {tech.name}
+                    </div>
+                  )}
                 </div>
 
                 {/* Icon inner glow */}
