@@ -743,14 +743,17 @@ const About = ({ data }) => {
             >
               <div className="relative mb-4">
                 <motion.div
-                  className="w-20 h-20 mx-auto relative rounded-md border-2 border-gray-600/50 group-hover:border-yellow-400/70 transition-all duration-300 bg-gradient-to-br from-yellow-400/20 via-orange-400/20 to-red-400/20 flex items-center justify-center"
+                  className="w-20 h-20 mx-auto relative rounded-md overflow-hidden border-2 border-gray-600/50 group-hover:border-cyan-400/70 transition-all duration-300"
                   whileHover={{ scale: 1.1 }}
                 >
-                  <Icon
-                    icon="mdi:account-circle"
-                    className="text-4xl text-yellow-400 opacity-80"
+                  <Image
+                    src="/faces/hm.jpeg"
+                    alt="Harun Musa"
+                    fill
+                    className="object-cover"
+                    sizes="80px"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-br from-yellow-400/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-md" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </motion.div>
               </div>
               <h4 className="font-bold font-mono text-white mb-1">
