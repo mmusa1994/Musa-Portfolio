@@ -546,7 +546,7 @@ const Contact = ({ data }) => {
                   onClick={() => {
                     if (button.text === "Schedule Meeting") {
                       window.open(
-                        "https://calendly.com/muhamed-musa",
+                        "https://calendly.com/d/cr23-mcz-n59/technical-consultation?share_attribution=customize_once_and_share",
                         "_blank"
                       );
                     } else {
