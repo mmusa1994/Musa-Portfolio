@@ -8,6 +8,8 @@ import {
 } from "framer-motion";
 import { Icon } from "@iconify/react";
 import Image from "next/image";
+import TeamCard from "./TeamCard";
+import { teamMembers } from "../data/team";
 
 const About = ({ data }) => {
   const sectionRef = useRef(null);
@@ -718,216 +720,31 @@ const About = ({ data }) => {
             variants={itemVariants}
           >
             <Icon icon="mdi:star" className="inline mr-2 text-yellow-400" />I
-            cooperate abd lead my specialized team assembled for{" "}
-            <span className="text-cyan-400 font-semibold">bigger projects</span>{" "}
+            collaborate with and lead a specialized development team assembled
+            for{" "}
+            <span className="text-cyan-400 font-semibold">
+              large-scale projects
+            </span>{" "}
             and{" "}
             <span className="text-purple-400 font-semibold">
-              serious clients that require the big amount of work
+              enterprise clients requiring extensive development work
             </span>
-            . Each member brings unique expertise for{" "}
-            <span className="text-pink-400 font-semibold">special tasks</span>{" "}
-            requiring the highest level of technical excellence.
+            . Each team member brings distinct expertise to{" "}
+            <span className="text-pink-400 font-semibold">
+              specialized domains
+            </span>{" "}
+            that demand the highest level of technical excellence and precision.
           </motion.p>
 
           {/* Team Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Harun Musa */}
-            <motion.div
-              className="bg-black/30 backdrop-blur-sm border border-gray-700/50 rounded-2xl p-6 text-center group hover:border-yellow-500/50 transition-all duration-300"
-              variants={itemVariants}
-              whileHover={{
-                scale: 1.02,
-                y: -5,
-                boxShadow: "0 0 30px rgba(234, 179, 8, 0.2)",
-              }}
-            >
-              <div className="relative mb-4">
-                <motion.div
-                  className="w-20 h-20 mx-auto relative rounded-md overflow-hidden border-2 border-gray-600/50 group-hover:border-cyan-400/70 transition-all duration-300"
-                  whileHover={{ scale: 1.1 }}
-                >
-                  <Image
-                    src="/faces/hm.jpeg"
-                    alt="Harun Musa"
-                    fill
-                    className="object-cover"
-                    sizes="80px"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </motion.div>
-              </div>
-              <h4 className="font-bold font-mono text-white mb-1">
-                Harun Musa
-              </h4>
-              <p className="text-yellow-400 font-mono text-sm mb-3">
-                Software Engineer
-              </p>
-              <div className="flex justify-center space-x-2">
-                <motion.div
-                  className="w-2 h-2 bg-yellow-400 rounded-full"
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 1.5, repeat: Infinity, delay: 0.3 }}
-                />
-                <motion.div
-                  className="w-2 h-2 bg-orange-400 rounded-full"
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 1.5, repeat: Infinity, delay: 0.6 }}
-                />
-                <motion.div
-                  className="w-2 h-2 bg-red-400 rounded-full"
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 1.5, repeat: Infinity, delay: 0.9 }}
-                />
-              </div>
-            </motion.div>
-
-            {/* Aid Puska */}
-            <motion.div
-              className="bg-black/30 backdrop-blur-sm border border-gray-700/50 rounded-2xl p-6 text-center group hover:border-cyan-500/50 transition-all duration-300"
-              variants={itemVariants}
-              whileHover={{
-                scale: 1.02,
-                y: -5,
-                boxShadow: "0 0 30px rgba(6, 182, 212, 0.2)",
-              }}
-            >
-              <div className="relative mb-4">
-                <motion.div
-                  className="w-20 h-20 mx-auto relative rounded-md overflow-hidden border-2 border-gray-600/50 group-hover:border-cyan-400/70 transition-all duration-300"
-                  whileHover={{ scale: 1.1 }}
-                >
-                  <Image
-                    src="/faces/aid.jpg"
-                    alt="Aid Puska"
-                    fill
-                    className="object-cover"
-                    sizes="80px"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </motion.div>
-              </div>
-              <h4 className="font-bold font-mono text-white mb-1">Aid Puska</h4>
-              <p className="text-cyan-400 font-mono text-sm mb-3">
-                Software Engineer
-              </p>
-              <div className="flex justify-center space-x-2">
-                <motion.div
-                  className="w-2 h-2 bg-cyan-400 rounded-full"
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 1.5, repeat: Infinity, delay: 0 }}
-                />
-                <motion.div
-                  className="w-2 h-2 bg-purple-400 rounded-full"
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 1.5, repeat: Infinity, delay: 0.3 }}
-                />
-                <motion.div
-                  className="w-2 h-2 bg-pink-400 rounded-full"
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 1.5, repeat: Infinity, delay: 0.6 }}
-                />
-              </div>
-            </motion.div>
-
-            {/* Haris Velic */}
-            <motion.div
-              className="bg-black/30 backdrop-blur-sm border border-gray-700/50 rounded-2xl p-6 text-center group hover:border-purple-500/50 transition-all duration-300"
-              variants={itemVariants}
-              whileHover={{
-                scale: 1.02,
-                y: -5,
-                boxShadow: "0 0 30px rgba(139, 92, 246, 0.2)",
-              }}
-            >
-              <div className="relative mb-4">
-                <motion.div
-                  className="w-20 h-20 mx-auto relative rounded-md overflow-hidden border-2 border-gray-600/50 group-hover:border-purple-400/70 transition-all duration-300"
-                  whileHover={{ scale: 1.1 }}
-                >
-                  <Image
-                    src="/faces/haris.png"
-                    alt="Haris Velic"
-                    fill
-                    className="object-cover"
-                    sizes="80px"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-br from-purple-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </motion.div>
-              </div>
-              <h4 className="font-bold font-mono text-white mb-1">
-                Haris Velic
-              </h4>
-              <p className="text-purple-400 font-mono text-sm mb-3">
-                Software Engineer
-              </p>
-              <div className="flex justify-center space-x-2">
-                <motion.div
-                  className="w-2 h-2 bg-purple-400 rounded-full"
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 1.5, repeat: Infinity, delay: 0.2 }}
-                />
-                <motion.div
-                  className="w-2 h-2 bg-pink-400 rounded-full"
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 1.5, repeat: Infinity, delay: 0.5 }}
-                />
-                <motion.div
-                  className="w-2 h-2 bg-cyan-400 rounded-full"
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 1.5, repeat: Infinity, delay: 0.8 }}
-                />
-              </div>
-            </motion.div>
-
-            {/* Tarik Velic */}
-            <motion.div
-              className="bg-black/30 backdrop-blur-sm border border-gray-700/50 rounded-2xl p-6 text-center group hover:border-pink-500/50 transition-all duration-300"
-              variants={itemVariants}
-              whileHover={{
-                scale: 1.02,
-                y: -5,
-                boxShadow: "0 0 30px rgba(236, 72, 153, 0.2)",
-              }}
-            >
-              <div className="relative mb-4">
-                <motion.div
-                  className="w-20 h-20 mx-auto relative rounded-md overflow-hidden border-2 border-gray-600/50 group-hover:border-pink-400/70 transition-all duration-300"
-                  whileHover={{ scale: 1.1 }}
-                >
-                  <Image
-                    src="/faces/tarik.png"
-                    alt="Tarik Velic"
-                    fill
-                    className="object-cover"
-                    sizes="80px"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-br from-pink-400/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                </motion.div>
-              </div>
-              <h4 className="font-bold font-mono text-white mb-1">
-                Tarik Velic
-              </h4>
-              <p className="text-pink-400 font-mono text-sm mb-3">
-                Software Engineer
-              </p>
-              <div className="flex justify-center space-x-2">
-                <motion.div
-                  className="w-2 h-2 bg-pink-400 rounded-full"
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 1.5, repeat: Infinity, delay: 0.1 }}
-                />
-                <motion.div
-                  className="w-2 h-2 bg-cyan-400 rounded-full"
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 1.5, repeat: Infinity, delay: 0.4 }}
-                />
-                <motion.div
-                  className="w-2 h-2 bg-purple-400 rounded-full"
-                  animate={{ opacity: [0.5, 1, 0.5] }}
-                  transition={{ duration: 1.5, repeat: Infinity, delay: 0.7 }}
-                />
-              </div>
-            </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+            {teamMembers.map((member) => (
+              <TeamCard
+                key={member.id}
+                member={member}
+                itemVariants={itemVariants}
+              />
+            ))}
           </div>
 
           {/* Team Stats & Description */}
@@ -969,7 +786,7 @@ const About = ({ data }) => {
                 </div>
                 <div className="p-4 bg-black/20 rounded-xl border border-gray-700/30">
                   <div className="text-2xl font-bold font-mono bg-gradient-to-r from-pink-400 to-yellow-500 bg-clip-text text-transparent">
-                    4
+                    5
                   </div>
                   <div className="text-xs text-gray-400 font-mono">
                     Expert Engineers

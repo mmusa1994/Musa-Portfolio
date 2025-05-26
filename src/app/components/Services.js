@@ -80,24 +80,36 @@ const Services = ({ data }) => {
 
       <div className="container mx-auto max-w-7xl relative z-10">
         {/* Section Header - Responsive */}
+        {/* Section Header - Responsive */}
         <motion.div
           className="text-center mb-12 sm:mb-16 lg:mb-20"
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
-          <motion.div className="inline-block" variants={titleVariants}>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold font-mono mb-4 sm:mb-6">
-              <span className="bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent">
-                {title}
-              </span>
-            </h2>
-            <div className="h-1 w-20 sm:w-24 lg:w-32 mx-auto bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full"></div>
-          </motion.div>
+          <motion.h2
+            className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold font-mono mb-4 sm:mb-6"
+            initial={{ opacity: 0, y: 50 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+          >
+            <span className="bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-400 bg-clip-text text-transparent">
+              {title}
+            </span>
+          </motion.h2>
+
+          <motion.div
+            className="h-1 w-20 sm:w-24 lg:w-32 mx-auto bg-gradient-to-r from-purple-400 to-cyan-400 rounded-full mb-4 sm:mb-6"
+            initial={{ scaleX: 0 }}
+            animate={isInView ? { scaleX: 1 } : {}}
+            transition={{ duration: 0.8, delay: 0.3 }}
+          />
 
           <motion.p
-            className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-300 mt-4 sm:mt-6 max-w-2xl lg:max-w-3xl mx-auto font-mono px-4"
-            variants={titleVariants}
+            className="text-sm sm:text-base md:text-lg lg:text-xl text-gray-300 max-w-2xl lg:max-w-3xl mx-auto font-mono px-4"
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.8, delay: 0.4 }}
           >
             {subtitle}
           </motion.p>
