@@ -6,7 +6,7 @@ export const teamMembers = [
     image: "/faces/elvir.jpeg",
     alt: "Elvir Halilovic",
     linkedin: "https://www.linkedin.com/in/elvirhalilovic/",
-    github: "https://github.com/elvirhalilovic",
+    github: "https://github.com/Elvir9",
     colors: {
       primary: "yellow-400",
       hover: "yellow-500/50",

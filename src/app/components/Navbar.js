@@ -7,19 +7,14 @@ const Navbar = ({ data }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
+  const [lastSectionChangeTime, setLastSectionChangeTime] = useState(0);
 
   // Use data from props or fallback to default
   const navItems = data?.links?.map((link) => ({
     id: link.href.replace("#", ""),
     label: link.name,
     icon: getIconForSection(link.name),
-  })) || [
-    { id: "hero", label: "Home", icon: "mdi:home" },
-    { id: "services", label: "Services", icon: "mdi:lightning-bolt" },
-    { id: "projects", label: "Projects", icon: "mdi:rocket-launch" },
-    { id: "about", label: "About", icon: "mdi:laptop" },
-    { id: "contact", label: "Contact", icon: "mdi:email" },
-  ];
+  }));
 
   const logo = data?.logo || "&lt;Musa/&gt;";
 
@@ -47,13 +42,79 @@ const Navbar = ({ data }) => {
     return descriptions[sectionId] || "";
   }
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+  // Function to get the currently visible section (simplified and more stable)
+  const getCurrentSection = () => {
+    const scrollPosition = window.scrollY + 150; // Add offset for navbar height
+
+    // Use simple position-based detection with hysteresis
+    for (let i = navItems.length - 1; i >= 0; i--) {
+      const section = document.getElementById(navItems[i].id);
+      if (section) {
+        const sectionTop = section.offsetTop - 200; // Add buffer to prevent rapid switching
+        if (scrollPosition >= sectionTop) {
+          return navItems[i].id;
+        }
+      }
+    }
+
+    return navItems[0]?.id || "hero"; // Default to first section
+  };
+
+  // Throttle function for performance
+  const throttle = (func, delay) => {
+    let timeoutId;
+    let lastExecTime = 0;
+    return function (...args) {
+      const currentTime = Date.now();
+
+      if (currentTime - lastExecTime > delay) {
+        func.apply(this, args);
+        lastExecTime = currentTime;
+      } else {
+        clearTimeout(timeoutId);
+        timeoutId = setTimeout(() => {
+          func.apply(this, args);
+          lastExecTime = Date.now();
+        }, delay - (currentTime - lastExecTime));
+      }
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  };
+
+  useEffect(() => {
+    const handleScroll = throttle(() => {
+      setScrolled(window.scrollY > 50);
+
+      // Update active section based on scroll position with debouncing
+      const currentSection = getCurrentSection();
+      const currentTime = Date.now();
+
+      if (
+        currentSection !== activeSection &&
+        currentTime - lastSectionChangeTime > 300 // 300ms debounce
+      ) {
+        setActiveSection(currentSection);
+        setLastSectionChangeTime(currentTime);
+      }
+    }, 150); // Increased throttle to 150ms for more stability
+
+    // Set initial active section
+    const initialSection = getCurrentSection();
+    setActiveSection(initialSection);
+
+    // Also update on resize to recalculate section positions
+    const handleResize = throttle(() => {
+      const currentSection = getCurrentSection();
+      setActiveSection(currentSection);
+    }, 250);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
+    };
+  }, [activeSection, lastSectionChangeTime]);
 
   const handleNavClick = (sectionId) => {
     const element = document.getElementById(sectionId);
@@ -64,6 +125,7 @@ const Navbar = ({ data }) => {
       });
     }
     setActiveSection(sectionId);
+    setLastSectionChangeTime(Date.now()); // Reset debounce timer for immediate manual changes
     setIsOpen(false);
   };
 
@@ -154,8 +216,8 @@ const Navbar = ({ data }) => {
       <motion.nav
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "bg-black/80 backdrop-blur-md border-b border-purple-500/20 shadow-lg shadow-purple-500/10"
-            : "bg-transparent"
+            ? "bg-black/90 backdrop-blur-md border-b border-purple-500/20 shadow-lg shadow-purple-500/10"
+            : "bg-black/20 backdrop-blur-sm"
         }`}
         initial={{ y: -100 }}
         animate={{ y: 0 }}
@@ -178,11 +240,18 @@ const Navbar = ({ data }) => {
               {navItems.map((item, index) => (
                 <motion.button
                   key={item.id}
-                  className={`relative font-mono text-sm transition-colors duration-300 ${
+                  className={`relative font-mono text-sm transition-all duration-300 ${
                     activeSection === item.id
-                      ? "text-cyan-400"
+                      ? "text-cyan-400 font-semibold"
                       : "text-gray-300 hover:text-white"
                   }`}
+                  style={
+                    activeSection === item.id
+                      ? {
+                          textShadow: "0 0 8px rgba(34, 211, 238, 0.6)",
+                        }
+                      : {}
+                  }
                   variants={desktopItemVariants}
                   initial="rest"
                   whileHover="hover"
@@ -198,9 +267,15 @@ const Navbar = ({ data }) => {
                     <motion.div
                       className="absolute -bottom-2 left-0 right-0 h-0.5 bg-gradient-to-r from-cyan-400 to-purple-500"
                       layoutId="activeIndicator"
-                      initial={{ scaleX: 0 }}
-                      animate={{ scaleX: 1 }}
-                      transition={{ duration: 0.3 }}
+                      style={{
+                        boxShadow: `0 0 10px rgba(34, 211, 238, 0.5)`,
+                      }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 400,
+                        damping: 40,
+                        mass: 1,
+                      }}
                     />
                   )}
 
@@ -355,6 +430,15 @@ const Navbar = ({ data }) => {
                         <motion.div
                           className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-cyan-400 to-purple-500"
                           layoutId="mobileActiveIndicator"
+                          style={{
+                            boxShadow: `2px 0 10px rgba(34, 211, 238, 0.5)`,
+                          }}
+                          transition={{
+                            type: "spring",
+                            stiffness: 400,
+                            damping: 40,
+                            mass: 1,
+                          }}
                         />
                       )}
                     </motion.button>
