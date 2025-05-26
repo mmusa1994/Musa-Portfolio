@@ -544,15 +544,16 @@ const Contact = ({ data }) => {
                 <motion.button
                   key={button.text}
                   onClick={() => {
-                    if (button.text === "Schedule Call") {
+                    if (button.text === "Schedule Meeting") {
                       window.open(
                         "https://calendly.com/muhamed-musa",
                         "_blank"
                       );
                     } else {
-                      document
-                        .getElementById("projects")
-                        ?.scrollIntoView({ behavior: "smooth" });
+                      window.open(
+                        "https://calendar.google.com/calendar",
+                        "_blank"
+                      );
                     }
                   }}
                   className={`px-4 sm:px-6 py-2.5 sm:py-3 font-mono rounded-lg sm:rounded-xl transition-all duration-300 text-sm sm:text-base ${
