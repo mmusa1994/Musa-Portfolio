@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { Icon } from "@iconify/react";
 
@@ -14,6 +14,18 @@ const Contact = ({ data }) => {
   const [hoveredSocial, setHoveredSocial] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null); // 'success', 'error', null
+  const [floatingIcons, setFloatingIcons] = useState([]);
+
+  useEffect(() => {
+    setFloatingIcons(
+      Array.from({ length: 10 }, () => ({
+        left: Math.random() * 100,
+        top: Math.random() * 100,
+        duration: 6 + Math.random() * 4,
+        delay: Math.random() * 3,
+      }))
+    );
+  }, []);
 
   // Use data from props or fallback to default
   const socialLinks = data?.socialLinks || [];
@@ -110,13 +122,13 @@ const Contact = ({ data }) => {
       {/* Animated Background - Responsive */}
       <div className="absolute inset-0 pointer-events-none">
         {/* Floating Email Icons - Hidden on mobile */}
-        {[...Array(10)].map((_, i) => (
+        {floatingIcons.map((item, i) => (
           <motion.div
             key={i}
             className="absolute text-2xl sm:text-3xl lg:text-4xl opacity-5 hidden sm:block"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              left: `${item.left}%`,
+              top: `${item.top}%`,
             }}
             animate={{
               y: [-30, 30, -30],
@@ -124,10 +136,10 @@ const Contact = ({ data }) => {
               scale: [0.8, 1.2, 0.8],
             }}
             transition={{
-              duration: 6 + Math.random() * 4,
+              duration: item.duration,
               repeat: Infinity,
               ease: "easeInOut",
-              delay: Math.random() * 3,
+              delay: item.delay,
             }}
           >
             <Icon
@@ -456,7 +468,7 @@ const Contact = ({ data }) => {
               <motion.button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 sm:py-4 bg-gradient-to-r from-pink-600 to-yellow-600 hover:from-pink-500 hover:to-yellow-500 text-white font-mono rounded-xl sm:rounded-2xl border border-pink-500/30 transition-all duration-300 text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-3 sm:py-4 bg-slate-800 hover:bg-slate-700 text-white font-mono rounded-xl sm:rounded-2xl border border-white/10 hover:border-cyan-400/40 transition-all duration-300 text-sm sm:text-base disabled:opacity-50 disabled:cursor-not-allowed"
                 variants={itemVariants}
                 whileHover={
                   !isSubmitting
@@ -490,7 +502,7 @@ const Contact = ({ data }) => {
                         transition={{ duration: 2, repeat: Infinity }}
                       >
                         <Icon
-                          icon="mdi:rocket-launch"
+                          icon="mdi:email-outline"
                           className="text-base sm:text-lg"
                         />
                       </motion.span>
@@ -558,7 +570,7 @@ const Contact = ({ data }) => {
                   }}
                   className={`px-4 sm:px-6 py-2.5 sm:py-3 font-mono rounded-lg sm:rounded-xl transition-all duration-300 text-sm sm:text-base ${
                     button.type === "primary"
-                      ? "bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white"
+                      ? "bg-slate-800 hover:bg-slate-700 text-white border border-white/10 hover:border-cyan-400/40"
                       : "border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10"
                   }`}
                   whileHover={{ scale: 1.02 }}

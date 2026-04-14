@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { Icon } from "@iconify/react";
 import Card from "./Card";
@@ -7,8 +7,20 @@ const Projects = ({ data }) => {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [hoveredProject, setHoveredProject] = useState(null);
   const [showAllProjects, setShowAllProjects] = useState(false);
+  const [floatingSnippets, setFloatingSnippets] = useState([]);
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { threshold: 0.1 });
+
+  useEffect(() => {
+    setFloatingSnippets(
+      Array.from({ length: 8 }, () => ({
+        left: Math.random() * 100,
+        top: Math.random() * 100,
+        duration: 4 + Math.random() * 4,
+        delay: Math.random() * 2,
+      }))
+    );
+  }, []);
 
   // Use data from props or fallback to default
   const categories = data?.categories;
@@ -98,22 +110,22 @@ const Projects = ({ data }) => {
         </div>
 
         {/* Floating Code Snippets - Responsive */}
-        {[...Array(8)].map((_, i) => (
+        {floatingSnippets.map((snippet, i) => (
           <motion.div
             key={i}
             className="absolute font-mono text-xs sm:text-sm opacity-10 pointer-events-none hidden sm:block"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              left: `${snippet.left}%`,
+              top: `${snippet.top}%`,
             }}
             animate={{
               y: [-20, 20, -20],
               opacity: [0.05, 0.15, 0.05],
             }}
             transition={{
-              duration: 4 + Math.random() * 4,
+              duration: snippet.duration,
               repeat: Infinity,
-              delay: Math.random() * 2,
+              delay: snippet.delay,
             }}
           >
             {
