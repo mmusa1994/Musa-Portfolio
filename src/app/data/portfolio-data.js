@@ -164,6 +164,7 @@ export const portfolioData = {
       { id: "healthcare", label: "Healthcare", icon: "mdi:heart-pulse" },
     ],
     list: [
+      /* HIDDEN (per request) — uncomment this block to restore the C-brAIn and Trainera.fit projects
       {
         id: "c-brain",
         title: "C-brAIn — Insight Engine",
@@ -232,6 +233,7 @@ export const portfolioData = {
         role: "Founder & CEO",
         icon: "/product-icons/trainera.png",
       },
+      */
       {
         id: "releasit-cod-form",
         title: "Releasit COD Form & Upsells",
@@ -531,6 +533,7 @@ export const portfolioData = {
       },
     ],
     experience: [
+      /* HIDDEN (per request) — uncomment this block to restore the Trainera.fit (Founder & CEO) and 387labs (Senior Software Engineer) experience entries
       {
         title: "Founder & CEO",
         company: "Trainera.fit",
@@ -579,6 +582,7 @@ export const portfolioData = {
         color: "#14B8A6",
         current: true,
       },
+      */
       {
         title: "Lead Software Engineer & CTO Releasit Business Unit",
         company: "Shop Circle",

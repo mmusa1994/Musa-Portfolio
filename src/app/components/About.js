@@ -701,7 +701,8 @@ const About = ({ data }) => {
             </div>
           </motion.div>
         </motion.div>
-        {/* TEAM SECTION - Now below both columns */}
+        {/* TEAM SECTION - temporarily hidden (per request). To restore, remove the `{false && (` wrapper below and its matching closing `)}`. */}
+        {false && (
         <motion.div
           className="mt-20 space-y-8"
           variants={containerVariants}
@@ -796,6 +797,7 @@ const About = ({ data }) => {
             </div>
           </motion.div>
         </motion.div>
+        )}
       </div>
     </section>
   );
